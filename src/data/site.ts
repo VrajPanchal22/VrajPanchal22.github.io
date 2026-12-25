@@ -3,7 +3,7 @@ export const site = {
   role: "Full Stack Engineer",
   location: "Vadodara, India",
   /** Add an address here to show the email button in the contact section and footer. */
-  email: "",
+  email: "vraj.panchal6271@gmail.com",
   github: "https://github.com/VrajPanchal22",
   linkedin: "https://www.linkedin.com/in/vrajpanchal22/",
   resume: "Vraj-Panchal-Resume.pdf",

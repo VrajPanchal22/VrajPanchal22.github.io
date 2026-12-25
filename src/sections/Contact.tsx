@@ -12,7 +12,7 @@ export function Contact() {
         <h2 id="contact-title" className="display max-w-3xl text-[clamp(2.25rem,5.5vw,4rem)]">Have a product to build? Let's talk.</h2>
         <p className="mt-6 max-w-xl text-lg">I'm interested in full stack engineering roles, remote or based in India. Tell me about the role or the problem, and I'll tell you how I'd approach it.</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          {site.email && <a href={`mailto:${site.email}?subject=${encodeURIComponent("Full stack role")}`} className={solid}><Mail className="size-5" aria-hidden="true" />{site.email}</a>}
+          {site.email && <a href={`mailto:${site.email}?subject=${encodeURIComponent("Full stack role")}`} className={`${solid} max-[22rem]:!px-3 max-[22rem]:text-[0.9rem]`}><Mail className="size-5" aria-hidden="true" />{site.email}</a>}
           <a href={site.linkedin} target="_blank" rel="noreferrer" className={site.email ? line : solid}><LinkedInIcon />Message me on LinkedIn</a>
           <a href={site.github} target="_blank" rel="noreferrer" className={line}><GitHubIcon />GitHub</a>
           <a href={asset(site.resume)} download className={line}><Download className="size-5" aria-hidden="true" />Download resume</a>

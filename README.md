@@ -29,6 +29,7 @@ Open the address shown in the terminal, usually http://localhost:5173.
 | Skills and where they were used | `src/data/skills.ts` |
 | The code examples in the proof section | `src/data/proof.ts` and `src/data/code` |
 | The Thrivos map and results | `src/components/WorkMap.tsx` |
+| The see-through app at the top | `src/components/ProductXray.tsx` |
 | The four areas under the headline | `src/sections/Hero.tsx` |
 | Colours for both themes | The first lines of `src/index.css` |
 | Page title and link preview text | `index.html` |

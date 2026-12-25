@@ -66,6 +66,13 @@
   .link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .link:hover { text-decoration-thickness: 2px; }
 
+  /* A glass bar over the product screen. --y is where it sits, and it always stays inside the frame. */
+  .xray { --y: 45%; --half: 5.75rem; --center: clamp(var(--half) + 0.625rem, var(--y), 100% - var(--half) - 0.625rem); }
+  .xray-inside { clip-path: inset(calc(var(--center) - var(--half)) 0.625rem calc(100% - var(--center) - var(--half)) round 1.125rem); transition: clip-path 0.22s ease-out; }
+  .xray-ring { position: absolute; inset-inline: 0.625rem; top: calc(var(--center) - var(--half)); height: calc(var(--half) * 2); border-radius: 1.125rem; box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--accent), 0 20px 44px -6px rgb(0 0 0 / 0.55); pointer-events: none; transition: top 0.22s ease-out, opacity 0.2s; }
+  .xray-open .xray-inside { clip-path: inset(0 0 0 round 1rem); transition: clip-path 0.5s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .xray-open .xray-ring { opacity: 0; }
+
   dialog.sheet { margin: auto; width: min(60rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); padding: 0; opacity: 0; transform: translateY(12px); transition: opacity 0.22s, transform 0.22s, display 0.22s allow-discrete, overlay 0.22s allow-discrete; }
   dialog.sheet[open] { opacity: 1; transform: none; }
   dialog.sheet::backdrop { background: rgb(5 10 11 / 0.6); }

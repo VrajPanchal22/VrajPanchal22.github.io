@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { siAngular, siDocker, siDotnet, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siPostgresql, siReact, siTerraform } from "simple-icons";
 import { BrandIcon, GitHubIcon, LinkedInIcon } from "../components/BrandIcons";
+import { ProductXray } from "../components/ProductXray";
 import { site } from "../data/site";
 
 const areas = [
@@ -13,23 +14,24 @@ const areas = [
 export function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl space-y-14 px-5 pb-14 pt-10 sm:px-8 sm:pt-16 lg:space-y-20 lg:pb-16">
-        <div>
-          <h1 id="hero-title" className="text-2xl font-bold leading-snug tracking-tight [font-stretch:108%] sm:text-[1.75rem]">
-            {site.name}<span className="block text-accent">{site.role}</span>
-          </h1>
-          <p className="display mt-7 text-[clamp(2.5rem,6.3vw,4.6rem)]">I turn ideas into <span className="lg:block">complete, working products.</span></p>
-          <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-            <p className="max-w-xl text-xl leading-relaxed text-muted">Fast web apps, reliable APIs and cloud systems that are ready to grow. 4 years of taking features from idea to production.</p>
-            <div className="flex flex-wrap items-center gap-3">
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:pb-16 lg:pt-10">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+          <div>
+            <h1 id="hero-title" className="text-2xl font-bold leading-snug tracking-tight [font-stretch:108%] sm:text-[1.75rem]">
+              {site.name}<span className="block text-accent">{site.role}</span>
+            </h1>
+            <p className="display mt-5 text-[clamp(2rem,3.7vw,2.9rem)] !leading-[1.1]">I turn ideas into complete, working products.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Fast web apps, reliable APIs and cloud systems that are ready to grow. 4 years of taking features from idea to production.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a href="#projects" className="btn btn-solid">View projects<ArrowRight className="size-4" aria-hidden="true" /></a>
               <a href="#contact" className="btn btn-line">Contact me</a>
               <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="btn btn-line !px-3.5"><GitHubIcon /></a>
               <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="btn btn-line !px-3.5"><LinkedInIcon /></a>
             </div>
           </div>
+          <ProductXray />
         </div>
-        <ul className="grid border-t-2 border-accent sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid border-t-2 border-accent sm:grid-cols-2 lg:grid-cols-4">
           {areas.map((area) => (
             <li key={area.title} className="border-b border-line py-5 sm:pr-6 lg:border-b-0 lg:pb-0">
               <div className="flex items-center justify-between gap-4">
