@@ -1,12 +1,12 @@
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "../data/site";
-import { asset } from "../lib/asset";
+import { asset, section } from "../lib/asset";
 import { useActiveSection, useTheme } from "../lib/hooks";
 
 const ids = nav.map((n) => n.id);
 
-export function Header() {
+export function Header({ home }: { home: boolean }) {
   const active = useActiveSection(ids);
   const { theme, toggle } = useTheme();
   const [open, setOpen] = useState(false);
@@ -25,7 +25,7 @@ export function Header() {
 
   const links = (className: string) =>
     nav.map((n) => (
-      <a key={n.id} href={`#${n.id}`} onClick={() => setOpen(false)} aria-current={active === n.id ? "true" : undefined} className={`${className} transition-colors ${active === n.id ? "text-accent" : "text-muted hover:text-ink"}`}>
+      <a key={n.id} href={home ? `#${n.id}` : section(n.id)} onClick={() => setOpen(false)} aria-current={active === n.id ? "true" : undefined} className={`${className} transition-colors ${active === n.id ? "text-accent" : "text-muted hover:text-ink"}`}>
         {n.label}
       </a>
     ));
@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:px-8">
-        <a href="#home" className="mr-auto text-lg font-bold tracking-tight [font-stretch:110%]">{site.name}</a>
+        <a href={home ? "#home" : section("home")} className="mr-auto text-lg font-bold tracking-tight [font-stretch:110%]">{site.name}</a>
         <nav aria-label="Main" className="hidden items-center lg:flex">{links("rounded-md px-3 py-2 text-[0.95rem] font-medium")}</nav>
         <a href={asset(site.resume)} download className="btn btn-solid ml-2 !min-h-10 text-[0.95rem] max-sm:hidden"><Download className="size-4" aria-hidden="true" />Resume</a>
         <button type="button" onClick={toggle} aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"} className="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:text-ink">

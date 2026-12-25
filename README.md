@@ -1,10 +1,36 @@
 # Vraj Panchal's portfolio
 
-My portfolio website: who I am, what I've built and how to reach me. It is a static site made with React, TypeScript, Vite, Tailwind CSS and Motion.
+My portfolio website, live at https://vrajpanchal22.github.io. It is a static site made with React, TypeScript, Vite and Tailwind CSS.
+
+Its main part is the **Full-Stack Engineering Lab**: a small payments product with a real API, a real PostgreSQL database and a background worker, all running in the visitor's browser.
+
+## How the lab works
+
+```mermaid
+flowchart LR
+  subgraph page [The page]
+    form[React screens] --> client[API client]
+  end
+  subgraph thread [Worker thread]
+    api[Routes] --> rules[Business rules] --> db[(PostgreSQL)]
+    db -- NOTIFY --> worker[Background worker]
+    worker --> provider[Payment provider, simulated]
+    worker --> db
+  end
+  client -- messages --> api
+```
+
+- **Real:** the API code, the SQL, the transactions and constraints, the job queue, the retries and every time shown. PostgreSQL runs through [PGlite](https://pglite.dev), a build of it for the browser.
+- **Simulated:** the payment company, including its delay and its failures. The customers and payments are made up.
+- **Private:** nothing a visitor types leaves the page.
+
+The server code in `src/lab/server` doesn't know it runs in a browser. The tests start the same code in Node. To use a deployed API instead, replace the `transport` in `src/lab/browser/client.ts` with one that calls `fetch`.
+
+The lab loads after the page, and the 5.7 MB database only when a visitor reaches the lab. Phones and visitors with data saver on are asked first.
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 22.12 or newer.
+You need [Node.js](https://nodejs.org) 24 or newer.
 
 ```bash
 npm install
@@ -16,28 +42,36 @@ Open the address shown in the terminal, usually http://localhost:5173.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site and reloads it as you edit |
-| `npm run build` | Checks the types, builds the site and writes the page as plain HTML in `dist` |
-| `npm test` | Checks that the job matcher finds the right skills |
+| `npm test` | Tests the lab's API against PostgreSQL, and the AI fallback rules |
+| `npm run build` | Checks the types, builds the site and writes every page as plain HTML in `dist` |
 | `npm run preview` | Serves the finished build, to check it before publishing |
+| `npm run excerpts` | Copies the code excerpts again from my public repositories. Needs the GitHub CLI |
 | `npm run github-data` | Downloads fresh GitHub numbers. Needs a token in `GITHUB_TOKEN` |
 
-## Change the content
+## Where things are
+
+| Folder | Contents |
+| --- | --- |
+| `src/lab/server` | The lab's API, rules, SQL, worker and tests |
+| `src/lab/browser` | The worker thread and the client that talks to it |
+| `src/lab/ui` | The lab's screens |
+| `src/lab/scenarios.ts` | The six failure scenarios |
+| `src/sections` and `src/pages` | The home page's sections, and the case study page |
+| `src/data` | The website's content |
 
 | To change | Edit |
 | --- | --- |
-| Email, links, menu, other jobs, education, strengths | `src/data/site.ts` |
-| Projects and their details | `src/data/projects.ts` |
-| Skills and where they were used | `src/data/skills.ts` |
-| Skills, proof and gaps in the job matcher | `src/data/fit.ts`, then run `npm test` |
-| The Thrivos map and results | `src/components/WorkMap.tsx` |
-| The app builder at the top | `src/components/AppBuilder.tsx` and `src/components/builder` |
-| The four areas under the headline | `src/sections/Hero.tsx` |
+| Email, links, menu, jobs, education, strengths | `src/data/site.ts` |
+| Projects and case studies | `src/data/projects.ts` |
+| Skills and their proof | `src/data/skills.ts` |
+| The Thrivos layers and changes | `src/components/WorkMap.tsx` |
+| The engineering notes under the lab | `src/sections/LabSection.tsx` |
 | Colours for both themes | The first lines of `src/index.css` |
 | Page title and link preview text | `index.html` |
 | Link preview image | `public/og.png`, 1200 by 630 pixels |
 | Project screenshots | `public/projects`, saved at 1280 by 800 and 720 by 450 |
 
-The email buttons stay hidden until `email` in `src/data/site.ts` has an address.
+A new project in `src/data/projects.ts` gets its own page and sitemap entry on the next build.
 
 To update the resume, replace `public/Vraj-Panchal-Resume.pdf` and keep the file name. Or edit `docs/resume.html`, open it in Chrome and print it to PDF.
 

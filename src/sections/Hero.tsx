@@ -1,48 +1,35 @@
-import { ArrowRight } from "lucide-react";
-import { siAngular, siDocker, siDotnet, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siPostgresql, siReact, siTerraform } from "simple-icons";
-import { AppBuilder } from "../components/AppBuilder";
-import { BrandIcon, GitHubIcon, LinkedInIcon } from "../components/BrandIcons";
+import { ArrowRight, Download } from "lucide-react";
+import { GitHubIcon, LinkedInIcon } from "../components/BrandIcons";
+import { VisitTrace } from "../components/VisitTrace";
+import { projects } from "../data/projects";
 import { site } from "../data/site";
-
-const areas = [
-  { title: "Frontend", text: "Fast, clear screens on any device", tools: "React, Next.js, Angular", icons: [siReact, siNextdotjs, siAngular] },
-  { title: "Backend", text: "APIs and services that hold up", tools: "NestJS, .NET, Node.js", icons: [siNestjs, siDotnet, siNodedotjs] },
-  { title: "Databases", text: "Data that stays correct", tools: "PostgreSQL, SQL Server, MongoDB", icons: [siPostgresql, siMongodb] },
-  { title: "Cloud", text: "Releases that are easy to run", tools: "AWS, Docker, Terraform", icons: [siDocker, siTerraform] },
-];
+import { asset, caseStudy } from "../lib/asset";
 
 export function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:pb-16 lg:pt-10">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+    <section id="home" aria-labelledby="hero-title" className="scroll-mt-8">
+      <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pt-14 lg:pb-20 lg:pt-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div>
             <h1 id="hero-title" className="text-2xl font-bold leading-snug tracking-tight [font-stretch:108%] sm:text-[1.75rem]">
               {site.name}<span className="block text-accent">{site.role}</span>
             </h1>
-            <p className="display mt-5 text-[clamp(2rem,3.7vw,2.9rem)] !leading-[1.1]">I turn ideas into complete, working products.</p>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Fast web apps, reliable APIs and cloud systems that are ready to grow. 4 years of taking features from idea to production.</p>
+            <p className="display mt-5 text-[clamp(2rem,3.7vw,2.9rem)] !leading-[1.1]">I engineer complete products, from the first request to production.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">Web apps in React, Next.js and Angular. APIs and workers in NestJS and .NET. The PostgreSQL and SQL Server data behind them, and the AWS services they run on. 4 years of taking features from idea to production.</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn btn-solid">View projects<ArrowRight className="size-4" aria-hidden="true" /></a>
-              <a href="#contact" className="btn btn-line">Contact me</a>
+              <a href="#lab" className="btn btn-solid">Open the engineering lab<ArrowRight className="size-4" aria-hidden="true" /></a>
+              <a href={asset(site.resume)} download className="btn btn-line"><Download className="size-4" aria-hidden="true" />Resume</a>
               <a href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="btn btn-line !px-3.5"><GitHubIcon /></a>
               <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="btn btn-line !px-3.5"><LinkedInIcon /></a>
             </div>
+            <dl className="mt-10 divide-y divide-line border-y border-line">
+              <div className="grid gap-x-4 py-3 sm:grid-cols-[6rem_1fr]"><dt className="text-muted">Now</dt><dd>Building fintech products at <strong>Thrivos</strong>, since May 2023</dd></div>
+              <div className="grid gap-x-4 py-3 sm:grid-cols-[6rem_1fr]"><dt className="text-muted">Built</dt><dd>{projects.map((p, i) => <span key={p.id}>{i > 0 && " and "}<a className="link" href={caseStudy(p.id)}>{p.title}</a></span>)}</dd></div>
+              <div className="grid gap-x-4 py-3 sm:grid-cols-[6rem_1fr]"><dt className="text-muted">Looking for</dt><dd>Full stack roles, remote or based in India</dd></div>
+            </dl>
           </div>
-          <AppBuilder />
+          <VisitTrace />
         </div>
-        <ul className="mt-14 grid border-t-2 border-accent sm:grid-cols-2 lg:grid-cols-4">
-          {areas.map((area) => (
-            <li key={area.title} className="border-b border-line py-5 sm:pr-6 lg:border-b-0 lg:pb-0">
-              <div className="flex items-center justify-between gap-4">
-                <h2 className="text-xl font-bold tracking-tight">{area.title}</h2>
-                <span className="flex gap-3 text-accent">{area.icons.map((icon) => <BrandIcon key={icon.slug} path={icon.path} className="size-5" />)}</span>
-              </div>
-              <p className="mt-1.5 leading-snug">{area.text}</p>
-              <p className="mt-1 text-[0.95rem] text-muted">{area.tools}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

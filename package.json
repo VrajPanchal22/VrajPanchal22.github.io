@@ -4,17 +4,19 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/postgres.mjs && vite",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/match.test.mjs",
-    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "test": "node --test --test-timeout=20000 \"src/**/*.test.ts\"",
+    "build": "node scripts/postgres.mjs && npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "excerpts": "node scripts/excerpts.mjs",
     "github-data": "node scripts/fetch-github.mjs"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/spline-sans-mono": "^6.0.0",
     "lucide-react": "^1.96.0",
-    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "simple-icons": "^16.41.0"

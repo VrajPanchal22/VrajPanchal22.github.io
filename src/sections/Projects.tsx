@@ -1,40 +1,35 @@
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
 import { GitHubIcon } from "../components/BrandIcons";
-import { ProjectDialog } from "../components/ProjectDialog";
 import { ProjectImage } from "../components/ProjectImage";
 import { Section } from "../components/Section";
-import { projects, type Project } from "../data/projects";
-
-function Card({ project, onOpen, featured = false }: { project: Project; onOpen: () => void; featured?: boolean }) {
-  return (
-    <article className={`rise group relative overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-accent ${featured ? "md:col-span-2 lg:grid lg:grid-cols-[1fr_1.15fr]" : "flex flex-col"}`}>
-      <div className={`flex flex-1 flex-col p-6 sm:p-8 ${featured ? "lg:py-10" : "order-2"}`}>
-        <h3 className={`font-bold tracking-tight [font-stretch:108%] ${featured ? "text-3xl leading-tight" : "text-2xl leading-tight"}`}>{project.title}</h3>
-        <p className="mt-3 text-muted">{project.summary}</p>
-        {featured && <ul className="mt-5 list-disc space-y-1.5 pl-5 text-[1rem] marker:text-accent">{project.features.map((f) => <li key={f}>{f}</li>)}</ul>}
-        <p className="mb-7 mt-5 text-[0.95rem] text-muted"><span className="font-semibold text-ink">Built with</span> {project.tech.join(", ")}</p>
-        <div className="mt-auto flex flex-wrap gap-3">
-          {/* The button's hit area covers the card. The code link sits above it. */}
-          <button type="button" onClick={onOpen} className={`btn after:absolute after:inset-0 ${featured ? "btn-solid" : "btn-line"}`}>How I built it<ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" /><span className="sr-only">: {project.title}</span></button>
-          <a href={project.repo} target="_blank" rel="noreferrer" className="btn btn-line relative z-10"><GitHubIcon />Code<span className="sr-only"> for {project.title}</span></a>
-        </div>
-      </div>
-      <div className={`overflow-hidden bg-accent-soft ${featured ? "flex items-end pl-6 pt-6 sm:pl-10 sm:pt-10" : "order-1 px-6 pt-6 sm:px-8 sm:pt-8"}`}>
-        <ProjectImage shot={project.shots[0]} sizes={featured ? "(min-width: 64rem) 38rem, 92vw" : "(min-width: 48rem) 32rem, 88vw"} className={`rounded-b-none border-b-0 object-cover object-left-top transition-transform duration-500 ease-out group-hover:-translate-y-1.5 ${featured ? "aspect-[4/3] rounded-tr-none border-r-0 lg:aspect-auto lg:h-full" : "aspect-[16/9]"}`} />
-      </div>
-    </article>
-  );
-}
+import { projects } from "../data/projects";
+import { caseStudy } from "../lib/asset";
 
 export function Projects() {
-  const [open, setOpen] = useState<Project | null>(null);
   return (
-    <Section id="projects" title="Things I've built" intro="Two projects of my own. Open one to see the problem, my part and the decisions behind it." className="border-t border-line">
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p, i) => <Card key={p.id} project={p} featured={i === 0 || projects.length === 2} onOpen={() => setOpen(p)} />)}
+    <Section id="projects" title="Projects, with the reasoning" intro="Two products I designed and built from end to end. Each case study covers the architecture, the decisions, what can fail and what I'd still improve." className="border-t border-line">
+      <div className="space-y-16 sm:space-y-24">
+        {projects.map((p) => (
+          <article key={p.id} className="rise">
+            <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
+              <div>
+                <h3 className="text-3xl font-bold leading-tight tracking-tight [font-stretch:108%]">{p.title}</h3>
+                <p className="mt-3 text-lg text-muted">{p.summary}</p>
+                <ul className="mt-5 space-y-2 border-l-2 border-accent pl-5">{p.decisions.slice(0, 3).map((d) => <li key={d.title} className="font-medium leading-snug">{d.title}</li>)}</ul>
+                <p className="mt-5 text-muted"><span className="font-semibold text-ink">Built with</span> {p.tech.join(", ")}</p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href={caseStudy(p.id)} className="btn btn-solid">Read the case study<ArrowRight className="size-4" aria-hidden="true" /><span className="sr-only">: {p.title}</span></a>
+                  <a href={p.repo} target="_blank" rel="noreferrer" className="btn btn-line"><GitHubIcon />Code<span className="sr-only"> for {p.title}</span></a>
+                </div>
+              </div>
+              <ProjectImage shot={p.shots[0]} sizes="(min-width: 64rem) 36rem, 92vw" className="self-start" />
+            </div>
+            <ol aria-label={`How ${p.title} works, step by step`} className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:flex">
+              {p.stages.map((s, i) => <li key={s.id} className="flex min-w-0 flex-1 items-baseline gap-3 bg-surface px-4 py-3 sm:block"><span className="text-sm tabular-nums text-accent sm:block">{i + 1}</span><span className="font-semibold leading-tight sm:block">{s.name}</span><span className="text-sm leading-tight text-muted max-sm:ml-auto sm:mt-0.5 sm:block">{s.tool}</span></li>)}
+            </ol>
+          </article>
+        ))}
       </div>
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </Section>
   );
 }

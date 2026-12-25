@@ -7,16 +7,14 @@ export const site = {
   github: "https://github.com/VrajPanchal22",
   linkedin: "https://www.linkedin.com/in/vrajpanchal22/",
   resume: "Vraj-Panchal-Resume.pdf",
-  /** Set to false to hide the contribution calendar in the GitHub section. */
-  showContributions: false,
 };
 
 export const nav = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
+  { id: "lab", label: "Lab" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -71,7 +69,7 @@ export const strengths = [
 ];
 
 export const aiStages = [
-  { stage: "Plan", ai: "Exploring options and getting through unfamiliar documentation", me: "Requirements, architecture and trade-offs" },
+  { stage: "Plan", ai: "Exploring options and getting through unfamiliar documentation", me: "Requirements, design and trade-offs" },
   { stage: "Build", ai: "Repetitive code, refactoring and first drafts", me: "The logic, and every line I choose to keep" },
   { stage: "Debug", ai: "Narrowing down likely causes", me: "Confirming the real cause and the right fix" },
   { stage: "Release", ai: "Drafting tests and documentation", me: "Review, testing, security and performance" },

@@ -1,39 +1,29 @@
-import { LazyMotion } from "motion/react";
+import { useEffect } from "react";
 import { BackToTop } from "./components/BackToTop";
-import { Footer } from "./sections/Footer";
 import { Header } from "./components/Header";
-import { About } from "./sections/About";
-import { AiDevelopment } from "./sections/AiDevelopment";
-import { Contact } from "./sections/Contact";
-import { Experience } from "./sections/Experience";
-import { GitHub } from "./sections/GitHub";
-import { Hero } from "./sections/Hero";
-import { JobFit } from "./sections/JobFit";
-import { Projects } from "./sections/Projects";
-import { Skills } from "./sections/Skills";
-import { Team } from "./sections/Team";
+import { projects } from "./data/projects";
+import { CaseStudy } from "./pages/CaseStudy";
+import { Home } from "./pages/Home";
+import { Footer } from "./sections/Footer";
 
-const loadMotion = () => import("./lib/motion").then((module) => module.default);
+/** Pages with their own address. The build writes each one to a file, so links work without a server. */
+export const pages = projects.map((project) => ({
+  path: `projects/${project.id}/`,
+  title: `${project.title}, a case study | Vraj Panchal`,
+  description: project.summary,
+}));
 
-export default function App() {
+export default function App({ path }: { path: string }) {
+  const project = projects.find((p) => `projects/${p.id}/` === path);
+  // Marks the moment the page responds to clicks. The hero shows it.
+  useEffect(() => { performance.mark("page-ready"); }, []);
   return (
-    <LazyMotion features={loadMotion} strict>
+    <>
       <a href="#main" className="btn btn-solid fixed left-4 top-3 z-50 -translate-y-20 opacity-0 focus:translate-y-0 focus:opacity-100">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <JobFit />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <AiDevelopment />
-        <GitHub />
-        <Team />
-        <Contact />
-      </main>
+      <Header home={!project} />
+      <main id="main">{project ? <CaseStudy project={project} /> : <Home />}</main>
       <Footer />
       <BackToTop />
-    </LazyMotion>
+    </>
   );
 }

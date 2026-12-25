@@ -1,0 +1,79 @@
+{
+ "signature": {
+  "path": "backend-node/src/webhook/webhook.service.ts",
+  "language": "ts",
+  "line": 69,
+  "code": "const expectedHmac = crypto\n  .createHmac('sha256', secret)\n  .update(rawBody)\n  .digest('hex');\n\nconst a = Buffer.from(expectedHmac, 'hex');\nconst b = Buffer.from(receivedHex, 'hex');\nif (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {\n  throw new ForbiddenException('Invalid webhook signature');\n}",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/backend-node/src/webhook/webhook.service.ts#L69-L78"
+ },
+ "enqueue": {
+  "path": "backend-node/src/queue/pr-review-queue.service.ts",
+  "language": "ts",
+  "line": 31,
+  "code": "const jobId = `${payload.repoFullName}:${payload.prNumber}:${payload.headSha}`;\nawait this.prReviewQueue.add(PR_REVIEW_JOB_NAME, payload, {\n  jobId,\n  attempts: 3,\n  backoff: {\n    type: 'exponential',\n    delay: 2000,\n  },\n  removeOnComplete: {\n    age: 86400,\n    count: 1000,\n  },\n  removeOnFail: {\n    age: 7 * 86400,\n  },\n});",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/backend-node/src/queue/pr-review-queue.service.ts#L31-L46"
+ },
+ "unrecoverable": {
+  "path": "backend-node/src/reviews/review-run.service.ts",
+  "language": "ts",
+  "line": 64,
+  "code": "await this.reviewsService.saveFailedReview({\n  pullRequestId,\n  headSha: ctx.headSha,\n  summary,\n  reason,\n});\nif (\n  httpStatus !== undefined &&\n  httpStatus >= 400 &&\n  httpStatus < 500\n) {\n  throw new UnrecoverableError(reason);\n}\nthrow err instanceof Error ? err : new Error(reason);",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/backend-node/src/reviews/review-run.service.ts#L64-L77"
+ },
+ "circuit": {
+  "path": "ai-service-python/app/gateway/circuit.py",
+  "language": "py",
+  "line": 17,
+  "code": "def allow(self) -> bool:\n    with self._lock:\n        if time.monotonic() >= self._open_until:\n            return True\n        return False\n\ndef seconds_until_recovery(self) -> float:\n    with self._lock:\n        return max(0.0, self._open_until - time.monotonic())\n\ndef record_success(self) -> None:\n    with self._lock:\n        self._failures = 0\n        self._open_until = 0.0\n\ndef record_failure(self) -> None:\n    with self._lock:\n        self._failures += 1\n        if self._failures >= self._threshold:\n            self._open_until = time.monotonic() + self._cooldown\n            self._failures = 0  # reset count after trip",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/ai-service-python/app/gateway/circuit.py#L17-L37"
+ },
+ "fallback": {
+  "path": "ai-service-python/app/gateway/gateway.py",
+  "language": "py",
+  "line": 122,
+  "code": "except BaseException as e:\n    last_exc = e\n    logger.warning(\n        \"gateway error provider=%s model=%s attempt=%d: %s\",\n        pid,\n        model,\n        attempt + 1,\n        e,\n    )\n    if is_provider_misconfig(e):\n        skip_provider = True\n        break\n    if is_retryable(e) and attempt < self._config.model_retry_attempts - 1:\n        delay = 0.5 * (attempt + 1)\n        logger.info(\"gateway retry_after_s=%.1f (transient)\", delay)\n        time.sleep(delay)\n        continue\n    break",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/ai-service-python/app/gateway/gateway.py#L122-L139"
+ },
+ "parsing": {
+  "path": "ai-service-python/app/review_agents/parsing.py",
+  "language": "py",
+  "line": 24,
+  "code": "m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)\\s*```\", raw)\nif m:\n    raw = m.group(1).strip()\ntry:\n    data = json.loads(raw)\nexcept json.JSONDecodeError:\n    logger.warning(\"LLM returned invalid JSON (preview): %s\", raw[:500])\n    return []\nif not isinstance(data, list):\n    return []",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/ai-service-python/app/review_agents/parsing.py#L24-L33"
+ },
+ "entity": {
+  "path": "backend-node/src/database/entities/pull-request.entity.ts",
+  "language": "ts",
+  "line": 13,
+  "code": "@Entity('pull_requests')\n@Unique('UQ_pull_requests_repository_pr_number', ['repository', 'prNumber'])\n@Index('IDX_pull_requests_status', ['status'])\nexport class PullRequest {\n  @PrimaryGeneratedColumn('uuid')\n  id: string;\n\n  @ManyToOne(() => GithubRepository, {\n    onDelete: 'CASCADE',\n  })\n  @JoinColumn({ name: 'repository_id' })\n  repository: GithubRepository;\n\n  @Column({ type: 'int', name: 'pr_number' })\n  prNumber: number;\n\n  @Column({ type: 'varchar', length: 64, name: 'head_sha' })\n  headSha: string;",
+  "url": "https://github.com/VrajPanchal22/ai-code-review-assistant/blob/375dc737e934f8c58cc0a6252dd96eb6749216bb/backend-node/src/database/entities/pull-request.entity.ts#L13-L30"
+ },
+ "reply": {
+  "path": "gemini-chatbot-backend/services/message.service.ts",
+  "language": "ts",
+  "line": 19,
+  "code": "export const getAndSaveBotResponseService = async (req, res) => {\n  const { content } = req;\n\n  const prompt = content;\n  const result = await model.generateContent(prompt);\n\n  if (result) {\n    const response = result.response.text();\n\n    let botResponse: Message = {\n      conversationId: req.conversationId,\n      userId: req.userId,\n      interactionId: req.interactionId,\n      content: response,\n      isUser: false,\n    };\n\n    botResponse = await messageRepository.save(botResponse);",
+  "url": "https://github.com/VrajPanchal22/gemini-chatbot/blob/eaac2b1ea1ccfa99735a31f78786f6dc5e0b4943/gemini-chatbot-backend/services/message.service.ts#L19-L36"
+ },
+ "optimistic": {
+  "path": "gemini-chatbot-frontend/components/Chat.tsx",
+  "language": "ts",
+  "line": 80,
+  "code": "const newChatData = {\n  conversationId,\n  userId,\n  interactionId: uuidv4(),\n  content: newMessage,\n  isUser: true,\n};\nsetChatHistory((prevHistory) => [...prevHistory, newChatData]); // Append new message\nsetNewMessage(\"\");\ntry {\n  await saveUserMessage(newChatData);",
+  "url": "https://github.com/VrajPanchal22/gemini-chatbot/blob/eaac2b1ea1ccfa99735a31f78786f6dc5e0b4943/gemini-chatbot-frontend/components/Chat.tsx#L80-L90"
+ },
+ "codeblocks": {
+  "path": "gemini-chatbot-frontend/components/Chat.tsx",
+  "language": "ts",
+  "line": 111,
+  "code": "const [language, ...codeLines] = block.split(\"\\n\");\nconst code = codeLines.join(\"\\n\").trim();\nformattedContent.push(\n  <SyntaxHighlighter\n    key={`code-${index}`}\n    language={language.trim()}\n    style={vscDarkPlus}\n  >\n    {code}\n  </SyntaxHighlighter>\n);",
+  "url": "https://github.com/VrajPanchal22/gemini-chatbot/blob/eaac2b1ea1ccfa99735a31f78786f6dc5e0b4943/gemini-chatbot-frontend/components/Chat.tsx#L111-L121"
+ },
+ "password": {
+  "path": "gemini-chatbot-backend/helpers/helpers.ts",
+  "language": "ts",
+  "line": 10,
+  "code": "export class encrypt {\n  static async encryptpass(password: string) {\n    return bcrypt.hashSync(password, 12);\n  }\n  static comparepassword(hashPassword: string, password: string) {\n    return bcrypt.compareSync(password, hashPassword);\n  }\n\n  static generateToken(payload) {\n    return jwt.sign(payload, JWT_SECRET, { expiresIn: \"1d\" });\n  }\n}",
+  "url": "https://github.com/VrajPanchal22/gemini-chatbot/blob/eaac2b1ea1ccfa99735a31f78786f6dc5e0b4943/gemini-chatbot-backend/helpers/helpers.ts#L10-L21"
+ }
+}

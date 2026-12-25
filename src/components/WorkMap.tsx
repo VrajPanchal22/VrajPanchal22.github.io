@@ -1,96 +1,85 @@
-import { ArrowDown, ArrowLeftRight, Clock3, CreditCard, Landmark, Mail, MessageSquare, ShieldCheck, Zap, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
-import { siAngular, siDocker, siDotnet, siNestjs, siNextdotjs, siPostgresql, siReact, siTerraform } from "simple-icons";
-import { BrandIcon } from "./BrandIcons";
+import { ArrowRight } from "lucide-react";
 
-const outside: [LucideIcon, string][] = [[CreditCard, "Payments"], [Landmark, "Bank account linking"], [MessageSquare, "Text messages"], [Mail, "Email"], [ShieldCheck, "Identity checks"]];
+const layers: { name: string; tools: string; work: string }[] = [
+  { name: "Customer apps", tools: "React, Next.js", work: "Pages customers use, built from reusable parts" },
+  { name: "Internal tools", tools: "Angular", work: "Screens the team works in every day" },
+  { name: "Services", tools: "NestJS, .NET", work: "Microservices with REST APIs, validation and business rules that can be changed in configuration" },
+  { name: "Data", tools: "PostgreSQL, SQL Server", work: "Table design, migrations and stored procedures" },
+  { name: "Background work", tools: ".NET, PostgreSQL", work: "Workers that react when data changes, handle it in batches and guard against repeats" },
+  { name: "Cloud", tools: "AWS, Docker, Terraform", work: "Lambda, S3, SES, SNS, Cognito, Secrets Manager and CloudWatch" },
+];
+const outside = ["Payments", "Bank account linking", "Text messages", "Email", "Identity checks"];
 
-function Node({ title, text, icons = [], className = "" }: { title: string; text: string; icons?: { path: string; title: string }[]; className?: string }) {
-  return (
-    <div className={`rounded-xl border border-line bg-bg p-5 ${className}`}>
-      <div className="flex items-start justify-between gap-4">
-        <h4 className="text-lg font-bold leading-snug tracking-tight">{title}</h4>
-        <span className="flex shrink-0 gap-2.5 pt-0.5 text-accent">{icons.map((i) => <BrandIcon key={i.title} path={i.path} className="size-5" />)}</span>
-      </div>
-      <p className="mt-1 text-[0.95rem] leading-snug text-muted">{text}</p>
-    </div>
-  );
-}
-
-const Down = () => <ArrowDown className="mx-auto my-2 size-5 text-accent" aria-hidden="true" />;
-
-/** How the parts I work on fit together. Kept general on purpose: no company details. */
+/** The layers I work on. Kept general on purpose: no company details. */
 export function WorkMap() {
   return (
-    <div className="rounded-2xl border border-line bg-surface p-4 sm:p-7">
-      <div className="grid lg:grid-cols-[1fr_3.5rem_16rem]">
-        <div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Node title="Customer screens" text="Pages and reusable parts in React and Next.js" icons={[siReact, siNextdotjs]} />
-            <Node title="Internal tools" text="Screens for the team, built in Angular" icons={[siAngular]} />
+    <div className="grid overflow-hidden rounded-xl border border-line bg-surface lg:grid-cols-[1fr_15rem]">
+      <dl className="divide-y divide-line">
+        {layers.map((l) => (
+          <div key={l.name} className="grid gap-x-6 gap-y-0.5 px-5 py-4 sm:grid-cols-[10rem_1fr] sm:px-6">
+            <dt className="font-bold leading-snug">{l.name}<span className="block text-[0.95rem] font-medium text-accent">{l.tools}</span></dt>
+            <dd className="self-center text-muted">{l.work}</dd>
           </div>
-          <Down />
-          <Node title="Services and APIs" text="NestJS and .NET microservices that check each request and apply business rules the team can configure" icons={[siNestjs, siDotnet]} className="!border-accent !bg-accent-soft" />
-          <Down />
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Node title="Databases" text="Tables, migrations and stored procedures in PostgreSQL and SQL Server" icons={[siPostgresql]} />
-            <Node title="Background work" text=".NET workers that react as soon as data changes" icons={[siDotnet]} />
-          </div>
-        </div>
-        <ArrowLeftRight className="m-auto hidden size-6 text-accent lg:block" aria-hidden="true" />
-        <ArrowDown className="mx-auto my-2 size-5 text-accent lg:hidden" aria-hidden="true" />
-        <div className="rounded-xl border border-dashed border-muted/60 p-5">
-          <h4 className="text-lg font-bold leading-snug tracking-tight">Outside services</h4>
-          <p className="mt-1 text-[0.95rem] leading-snug text-muted">Connected with retries and clear error handling</p>
-          <ul className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
-            {outside.map(([Icon, label]) => <li key={label} className="flex items-center gap-3 font-medium"><Icon className="size-5 shrink-0 text-accent" aria-hidden="true" />{label}</li>)}
-          </ul>
-        </div>
-      </div>
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-xl bg-accent px-5 py-4 text-on-accent">
-        <div>
-          <h4 className="text-lg font-bold leading-snug tracking-tight">Running on AWS</h4>
-          <p className="text-[0.95rem]">Lambda, S3, SES, SNS, Cognito, Secrets Manager and CloudWatch</p>
-        </div>
-        <p className="flex flex-wrap gap-x-5 gap-y-2 font-medium"><span className="flex items-center gap-2"><BrandIcon path={siDocker.path} />Docker</span><span className="flex items-center gap-2"><BrandIcon path={siTerraform.path} />Terraform</span></p>
+        ))}
+      </dl>
+      <div className="border-line bg-bg p-5 max-lg:border-t sm:p-6 lg:border-l">
+        <p className="font-bold">Outside services</p>
+        <p className="mt-1 text-[0.95rem] leading-snug text-muted">Connected to the services on the left, with retries and central error handling</p>
+        <ul className="mt-4 divide-y divide-line border-y border-line max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-6 max-lg:divide-y-0 max-lg:py-2">{outside.map((name) => <li key={name} className="py-2 font-medium">{name}</li>)}</ul>
       </div>
     </div>
   );
 }
 
-const dots = (positions: number[]) => positions.map((x) => <circle key={x} cx={x} cy="12" r="5" />);
-
-function Timeline({ icon: Icon, label, children, muted = false }: { icon: LucideIcon; label: string; children: ReactNode; muted?: boolean }) {
+function Flow({ label, steps, before = false }: { label: string; steps: string[]; before?: boolean }) {
   return (
-    <div className={muted ? "text-muted" : "text-accent"}>
-      <p className="flex items-center gap-2 font-semibold"><Icon className="size-4" aria-hidden="true" />{label}</p>
-      <svg viewBox="0 0 400 24" className="mt-1.5 w-full" fill="currentColor" aria-hidden="true"><path d="M0 12H400" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />{children}</svg>
+    <div>
+      <p className={`text-[0.95rem] font-semibold ${before ? "text-muted" : "text-accent"}`}>{label}</p>
+      <ol className="mt-2 flex gap-y-2 max-sm:flex-wrap sm:items-stretch">
+        {steps.map((step, i) => (
+          <li key={step} className="flex min-w-0 items-center sm:flex-1">
+            {i > 0 && <ArrowRight className={`mx-1.5 size-4 shrink-0 ${before ? "text-muted" : "text-accent"}`} aria-hidden="true" />}
+            <span className={`flex flex-1 items-center self-stretch rounded-md border px-3 py-2 text-[0.95rem] sm:py-2.5 leading-snug ${before ? "border-dashed border-muted/60 text-muted" : "border-line bg-surface"}`}>{step}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
+
+const changes: { title: string; text: string; before?: string[]; after: string[] }[] = [
+  {
+    title: "From scheduled syncing to event-driven processing",
+    text: "I replaced a scheduled sync with a .NET and PostgreSQL worker. It cleared the backlogs, removed the wait between runs and guards against handling anything twice.",
+    before: ["Data changes", "Waits for the next run", "The run works through the backlog"],
+    after: ["Data changes", "The database signals the worker", "Handled in batches as it arrives", "Repeats are recognised"],
+  },
+  {
+    title: "Payment integrations in one service",
+    text: "I moved payment integrations into one AWS service, so failures are handled the same way every time and secrets live in one place.",
+    after: ["Our products", "One payment service", "Retries, central errors, secure configuration", "Payment providers"],
+  },
+  {
+    title: "Bounced emails without the manual work",
+    text: "I automated how bounced emails are handled, which cut work the team did by hand.",
+    before: ["An email bounces", "Someone deals with it by hand"],
+    after: ["An email bounces", "SES reports it", "SNS passes it on", "Lambda handles it"],
+  },
+];
 
 export function WorkResults() {
-  const small = [
-    { title: "Payments that recover from failures", text: "Moved payment integrations into one AWS service, with retries, central error handling and secure configuration." },
-    { title: "Less work done by hand", text: "Automated the handling of bounced emails with AWS SES, SNS and Lambda." },
-    { title: "Systems that are easier to support", text: "I trace live problems with CloudWatch, and write technical designs the team can plan and build from." },
-  ];
   return (
-    <div className="mt-12">
-      <h4 className="text-2xl font-bold tracking-tight">What I changed</h4>
-      <div className="mt-6 grid items-center gap-x-14 gap-y-6 border-y border-line py-8 lg:grid-cols-2">
-        <div>
-          <h5 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Work gets handled as it arrives</h5>
-          <p className="mt-3 text-muted">I replaced scheduled syncing with event-driven processing in .NET and PostgreSQL. It cleared the backlogs and guards against handling anything twice.</p>
-        </div>
-        <div className="space-y-5">
-          <Timeline icon={Clock3} label="Before: on a schedule, so work piled up" muted>{dots([112, 118, 124, 130, 136, 248, 254, 260, 266, 272, 378, 384, 390])}</Timeline>
-          <Timeline icon={Zap} label="After: each item as it comes in">{dots([10, 41, 72, 103, 134, 165, 196, 227, 258, 289, 320, 351, 382])}</Timeline>
-        </div>
+    <div className="mt-14">
+      <h3 className="text-2xl font-bold tracking-tight">What I changed</h3>
+      <div className="mt-6 divide-y divide-line border-y border-line">
+        {changes.map((c) => (
+          <div key={c.title} className="grid gap-x-12 gap-y-6 py-9 lg:grid-cols-[20rem_1fr]">
+            <div><h4 className="text-xl font-bold leading-snug tracking-tight">{c.title}</h4><p className="mt-2 text-muted">{c.text}</p></div>
+            <div className="min-w-0 space-y-5">{c.before && <Flow label="Before" steps={c.before} before />}<Flow label={c.before ? "After" : "Now"} steps={c.after} /></div>
+          </div>
+        ))}
       </div>
-      <ul className="grid gap-x-10 gap-y-7 pt-8 md:grid-cols-3">
-        {small.map((s) => <li key={s.title}><h5 className="text-lg font-bold leading-snug tracking-tight">{s.title}</h5><p className="mt-1.5 text-muted">{s.text}</p></li>)}
-      </ul>
+      <p className="mt-6 max-w-3xl text-muted">I also trace live problems with CloudWatch and write the technical designs the team plans and builds from. This code belongs to the company, so it isn't public. The <a className="link" href="#lab">lab above</a> is my own code and works on the same kinds of problems.</p>
     </div>
   );
 }
