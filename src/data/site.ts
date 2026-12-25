@@ -28,9 +28,10 @@ export const jobs = [
     place: "Vadodara",
     points: [
       "Build and maintain NestJS and .NET microservices, with REST APIs, validation and configurable business rules.",
-      "Build reusable Next.js and Angular modules that are shared across products.",
-      "Replaced scheduled syncing with event-driven processing in .NET and PostgreSQL, which cleared backlogs and guards against duplicates.",
-      "Moved payment integrations into a dedicated AWS service with retries, central error handling and secure configuration.",
+      "Build customer-facing screens with React and Next.js, and internal tools with Angular.",
+      "Design tables, migrations and stored procedures in PostgreSQL and SQL Server.",
+      "Build background processing in .NET and PostgreSQL that reacts to changes as they happen and guards against duplicates.",
+      "Connect outside services for payments, bank account linking and text messages, with retries and clear error handling.",
       "Automated email handling with AWS SES, SNS and Lambda to cut manual work.",
       "Trace production issues with CloudWatch and document technical designs for the team.",
     ],
@@ -62,11 +63,11 @@ export const strengths = [
   },
   {
     title: "I look for the cause before I change the code",
-    proof: "When a scheduled job kept falling behind, I replaced it with processing that reacts as each record arrives.",
+    proof: "I follow a problem through the screen, the service and the data, then fix it where it starts.",
   },
   {
     title: "I move to whichever layer needs work",
-    proof: "I've shipped code in TypeScript, C# and Python, from React screens to .NET workers and AWS services.",
+    proof: "I've shipped code in TypeScript, C#, Python and SQL, from React and Angular screens to .NET services and AWS.",
   },
   {
     title: "I write things down",

@@ -1,8 +1,9 @@
-import { CreditCard, Database, HardDrive, Hash, Cloud, Landmark, Layers, MessageSquare, SquareTerminal, Table2, Wallet, Zap, type LucideIcon } from "lucide-react";
+import { Database, HardDrive, Hash, Cloud, Layers, SquareTerminal, Table2, Zap, type LucideIcon } from "lucide-react";
 import {
-  siAngular, siClaude, siCss, siCursor, siDocker, siDotnet, siElasticsearch, siExpress, siFastapi, siGit, siGithub,
-  siGithubactions, siGooglegemini, siHtml5, siJavascript, siJira, siMongodb, siMysql, siNestjs, siNextdotjs, siNodedotjs,
-  siNx, siOpenrouter, siPostgresql, siPostman, siPython, siReact, siRedis, siRedux, siTailwindcss, siTypeorm, siTypescript,
+  siAngular, siClaude, siCss, siCursor, siDocker, siDotnet, siExpress, siFastapi, siGit, siGithub, siGithubactions,
+  siGooglegemini, siHtml5, siJavascript, siJest, siJira, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siNx, siOpenrouter,
+  siPostgresql, siPostman, siPython, siReact, siReactquery, siRedis, siRedux, siSwagger, siTailwindcss, siTerraform,
+  siTypeorm, siTypescript,
 } from "simple-icons";
 
 export type Where = "work" | "projects";
@@ -38,7 +39,8 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
       skill("Next.js", siNextdotjs, "work", "projects"),
       skill("Angular", siAngular, "work"),
       skill("Redux", siRedux, "work"),
-      skill("Tailwind CSS", siTailwindcss, "projects"),
+      skill("Tailwind CSS", siTailwindcss, "work", "projects"),
+      skill("React Query (TanStack Query)", siReactquery, "work", "projects"),
       skill("HTML5", siHtml5, "work", "projects"),
       skill("CSS3", siCss, "work", "projects"),
     ],
@@ -53,6 +55,7 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
       skill("Express", siExpress, "work", "projects"),
       skill("FastAPI", siFastapi, "projects"),
       skill("BullMQ", Layers, "projects"),
+      skill("OpenAPI (Swagger)", siSwagger, "work"),
     ],
   },
   {
@@ -60,13 +63,11 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
     summary: "Designing tables, writing queries and keeping data correct.",
     skills: [
       skill("PostgreSQL", siPostgresql, "work", "projects"),
-      skill("SQL Server", HardDrive),
+      skill("SQL Server", HardDrive, "work"),
       skill("MongoDB", siMongodb, "work"),
       skill("Redis", siRedis, "projects"),
-      skill("TypeORM", siTypeorm, "projects"),
-      skill("MySQL", siMysql),
-      skill("Entity Framework Core", Table2),
-      skill("Elasticsearch", siElasticsearch),
+      skill("TypeORM", siTypeorm, "work", "projects"),
+      skill("Entity Framework Core", Table2, "work"),
     ],
   },
   {
@@ -74,23 +75,21 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
     summary: "Lambda, S3, SES, SNS, Cognito, Secrets Manager and CloudWatch on AWS.",
     skills: [
       skill("AWS", Cloud, "work"),
-      skill("Docker", siDocker, "projects"),
-      skill("GitHub Actions", siGithubactions),
+      skill("Docker", siDocker, "work", "projects"),
+      skill("Terraform", siTerraform, "work"),
+      skill("GitHub Actions", siGithubactions, "projects"),
     ],
   },
   {
     title: "Tools and integrations",
-    summary: "Payments, messaging and everyday team tools.",
+    summary: "Payments, bank account linking, SMS and identity checks, plus everyday team tools.",
     skills: [
       skill("Git", siGit, "work", "projects"),
       skill("GitHub", siGithub, "work", "projects"),
+      skill("Jest", siJest, "work"),
       skill("Postman", siPostman),
-      skill("Jira", siJira),
-      skill("Nx", siNx),
-      skill("Twilio", MessageSquare),
-      skill("Plaid", Landmark),
-      skill("CyberSource", CreditCard),
-      skill("Repay", Wallet),
+      skill("Jira", siJira, "work"),
+      skill("Nx", siNx, "work"),
     ],
   },
   {
@@ -98,7 +97,7 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
     summary: "Coding assistants for my own work, and model APIs inside products.",
     skills: [
       skill("Cursor", siCursor, "projects"),
-      skill("Claude Code", siClaude, "projects"),
+      skill("Claude Code", siClaude, "work", "projects"),
       skill("Kiro", SquareTerminal),
       skill("Gemini API", siGooglegemini, "projects"),
       skill("OpenRouter API", siOpenrouter, "projects"),
