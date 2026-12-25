@@ -58,23 +58,4 @@ export const projects: Project[] = [
     repo: "https://github.com/VrajPanchal22/gemini-chatbot",
     shots: [{ file: "chatbot", alt: "Chat screen with a question about React and a reply that includes highlighted code", caption: "The chat screen. Shown with sample messages." }],
   },
-  {
-    id: "contacts",
-    title: "Contact Manager with Charts and Maps",
-    summary: "Contact management beside a map and chart built on live public health data.",
-    problem: "Hundreds of country markers on one map are unreadable, and raw daily figures say little without a trend.",
-    contribution: "I built the front end, the state handling and the data views.",
-    features: [
-      "Create, edit and delete contacts, saved in the browser",
-      "World map that groups nearby markers and splits them as you zoom",
-      "Chart of cases, deaths and recoveries over time",
-    ],
-    decisions: [
-      { title: "State without an extra library", text: "React Context and a reducer are enough for contacts, so the app doesn't carry a state library it doesn't need." },
-      { title: "Requests are cached", text: "React Query fetches the public data and handles loading and error states for both views." },
-    ],
-    tech: ["React", "TypeScript", "React Query", "Leaflet", "Chart.js", "Tailwind CSS"],
-    repo: "https://github.com/VrajPanchal22/Contact-Management-App-with-Charts-and-Maps",
-    shots: [{ file: "contacts-map", alt: "Map of South Asia with grouped country markers", caption: "The map view, grouping markers that sit close together." }],
-  },
 ];

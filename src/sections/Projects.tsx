@@ -30,9 +30,9 @@ function Card({ project, onOpen, featured = false }: { project: Project; onOpen:
 export function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
   return (
-    <Section id="projects" title="Things I've built" intro="Three projects of my own. Open one to see the problem, my part and the decisions behind it." className="border-t border-line">
+    <Section id="projects" title="Things I've built" intro="Two projects of my own. Open one to see the problem, my part and the decisions behind it." className="border-t border-line">
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((p, i) => <Card key={p.id} project={p} featured={i === 0} onOpen={() => setOpen(p)} />)}
+        {projects.map((p, i) => <Card key={p.id} project={p} featured={i === 0 || projects.length === 2} onOpen={() => setOpen(p)} />)}
       </div>
       <ProjectDialog project={open} onClose={() => setOpen(null)} />
     </Section>
