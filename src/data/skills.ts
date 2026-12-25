@@ -1,7 +1,7 @@
-import { Database, HardDrive, Hash, Cloud, Layers, SquareTerminal, Table2, Zap, type LucideIcon } from "lucide-react";
+import { Boxes, Database, FileText, HardDrive, Hash, Cloud, Layers, ListChecks, RefreshCw, ShieldCheck, SquareTerminal, Table2, Workflow, Zap, type LucideIcon } from "lucide-react";
 import {
   siAngular, siClaude, siCss, siCursor, siDocker, siDotnet, siExpress, siFastapi, siGit, siGithub, siGithubactions,
-  siGooglegemini, siHtml5, siJavascript, siJest, siJira, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siNx, siOpenrouter,
+  siGooglegemini, siHtml5, siJavascript, siJest, siJira, siMongodb, siMysql, siNestjs, siNextdotjs, siNodedotjs, siNx, siOpenrouter,
   siPostgresql, siPostman, siPython, siReact, siReactquery, siRedis, siRedux, siSwagger, siTailwindcss, siTerraform,
   siTypeorm, siTypescript,
 } from "simple-icons";
@@ -68,6 +68,18 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
       skill("Redis", siRedis, "projects"),
       skill("TypeORM", siTypeorm, "work", "projects"),
       skill("Entity Framework Core", Table2, "work"),
+      skill("MySQL", siMysql),
+    ],
+  },
+  {
+    title: "Architecture and reliability",
+    summary: "Building systems that keep working when something goes wrong.",
+    skills: [
+      skill("Microservices", Boxes, "work", "projects"),
+      skill("Event-driven systems", Workflow, "work", "projects"),
+      skill("Queues and batch processing", ListChecks, "work", "projects"),
+      skill("Retries and error handling", RefreshCw, "work", "projects"),
+      skill("Data integrity", ShieldCheck, "work", "projects"),
     ],
   },
   {
@@ -88,6 +100,7 @@ export const skillGroups: { title: string; summary: string; skills: Skill[] }[] 
       skill("GitHub", siGithub, "work", "projects"),
       skill("Jest", siJest, "work"),
       skill("Postman", siPostman),
+      skill("Serilog", FileText),
       skill("Jira", siJira, "work"),
       skill("Nx", siNx, "work"),
     ],

@@ -14,36 +14,31 @@ export const site = {
 export const nav = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 
+/** The Thrivos map and results are in src/components/WorkMap.tsx. */
 export const jobs = [
   {
     title: "Full Stack Engineer",
     company: "Thrivos",
     dates: "May 2023 to present",
     place: "Vadodara",
-    points: [
-      "Build and maintain NestJS and .NET microservices, with REST APIs, validation and configurable business rules.",
-      "Build customer-facing screens with React and Next.js, and internal tools with Angular.",
-      "Design tables, migrations and stored procedures in PostgreSQL and SQL Server.",
-      "Build background processing in .NET and PostgreSQL that reacts to changes as they happen and guards against duplicates.",
-      "Connect outside services for payments, bank account linking and text messages, with retries and clear error handling.",
-      "Automated email handling with AWS SES, SNS and Lambda to cut manual work.",
-      "Trace production issues with CloudWatch and document technical designs for the team.",
-    ],
+    summary: "I build fintech products across the whole system: the screens, the services behind them, the data and the cloud they run on.",
+    points: [],
   },
   {
     title: "Software Developer Intern",
     company: "Cloudmate Technologies",
     dates: "Dec 2022 to Apr 2023",
     place: "Vadodara",
+    summary: "",
     points: [
-      "Built REST APIs with Node.js, Express and MongoDB.",
-      "Built responsive interfaces and reusable components with React and Redux.",
+      "Built REST APIs with Node.js, Express and MongoDB, and made database access more efficient.",
+      "Built fast, accessible interfaces and reusable components with React and Redux.",
       "Worked with senior developers in an Agile team on features, fixes and code in Git.",
     ],
   },

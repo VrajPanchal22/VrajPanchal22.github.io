@@ -8,6 +8,7 @@ import { Contact } from "./sections/Contact";
 import { Experience } from "./sections/Experience";
 import { GitHub } from "./sections/GitHub";
 import { Hero } from "./sections/Hero";
+import { Proof } from "./sections/Proof";
 import { Projects } from "./sections/Projects";
 import { Skills } from "./sections/Skills";
 import { Team } from "./sections/Team";
@@ -21,11 +22,12 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
+        <Proof />
         <About />
-        <Skills />
-        <Projects />
-        <AiDevelopment />
         <Experience />
+        <Projects />
+        <Skills />
+        <AiDevelopment />
         <GitHub />
         <Team />
         <Contact />

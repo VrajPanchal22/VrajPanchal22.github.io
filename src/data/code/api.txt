@@ -1,0 +1,11 @@
+this.webhookService.verifySignature(rawBody, signature);
+
+if (eventName === 'ping') {
+  return { ok: true, zen: 'ok' };
+}
+
+if (eventName === 'pull_request') {
+  return this.webhookService.handlePullRequestEvent(rawBody);
+}
+
+return { ok: true, skipped: true };

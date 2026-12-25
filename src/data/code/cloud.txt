@@ -1,0 +1,14 @@
+WORKDIR /app/backend-node
+COPY backend-node/package.json backend-node/package-lock.json ./
+RUN npm ci
+COPY backend-node/ ./
+RUN npm run build && npm prune --omit=dev
+
+WORKDIR /app/ai-service-python
+COPY ai-service-python/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY ai-service-python/ ./
+
+WORKDIR /app
+COPY scripts/render-all-in-one.sh ./start.sh
+RUN chmod +x ./start.sh

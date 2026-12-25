@@ -1,0 +1,14 @@
+for pid in self._config.provider_order:
+    prov = self._providers.get(pid)
+    if prov is None or not prov.is_available():
+        logger.debug("gateway skip provider=%s unavailable", pid)
+        continue
+
+    circ = self._circuits[pid]
+    if not circ.allow():
+        logger.warning(
+            "gateway circuit_open provider=%s recover_in_s=%.1f",
+            pid,
+            circ.seconds_until_recovery(),
+        )
+        continue
