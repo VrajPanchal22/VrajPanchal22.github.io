@@ -28,6 +28,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v6
       - run: npm ci
+      - run: npm test
       - run: npm run github-data
         env:
           GITHUB_TOKEN: ${{ github.token }}

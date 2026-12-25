@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { siAngular, siDocker, siDotnet, siMongodb, siNestjs, siNextdotjs, siNodedotjs, siPostgresql, siReact, siTerraform } from "simple-icons";
+import { AppBuilder } from "../components/AppBuilder";
 import { BrandIcon, GitHubIcon, LinkedInIcon } from "../components/BrandIcons";
-import { ProductXray } from "../components/ProductXray";
 import { site } from "../data/site";
 
 const areas = [
@@ -29,7 +29,7 @@ export function Hero() {
               <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="btn btn-line !px-3.5"><LinkedInIcon /></a>
             </div>
           </div>
-          <ProductXray />
+          <AppBuilder />
         </div>
         <ul className="mt-14 grid border-t-2 border-accent sm:grid-cols-2 lg:grid-cols-4">
           {areas.map((area) => (

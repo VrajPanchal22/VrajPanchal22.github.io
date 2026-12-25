@@ -17,6 +17,7 @@ Open the address shown in the terminal, usually http://localhost:5173.
 | --- | --- |
 | `npm run dev` | Starts the site and reloads it as you edit |
 | `npm run build` | Checks the types, builds the site and writes the page as plain HTML in `dist` |
+| `npm test` | Checks that the job matcher finds the right skills |
 | `npm run preview` | Serves the finished build, to check it before publishing |
 | `npm run github-data` | Downloads fresh GitHub numbers. Needs a token in `GITHUB_TOKEN` |
 
@@ -27,9 +28,9 @@ Open the address shown in the terminal, usually http://localhost:5173.
 | Email, links, menu, other jobs, education, strengths | `src/data/site.ts` |
 | Projects and their details | `src/data/projects.ts` |
 | Skills and where they were used | `src/data/skills.ts` |
-| The code examples in the proof section | `src/data/proof.ts` and `src/data/code` |
+| Skills, proof and gaps in the job matcher | `src/data/fit.ts`, then run `npm test` |
 | The Thrivos map and results | `src/components/WorkMap.tsx` |
-| The see-through app at the top | `src/components/ProductXray.tsx` |
+| The app builder at the top | `src/components/AppBuilder.tsx` and `src/components/builder` |
 | The four areas under the headline | `src/sections/Hero.tsx` |
 | Colours for both themes | The first lines of `src/index.css` |
 | Page title and link preview text | `index.html` |
