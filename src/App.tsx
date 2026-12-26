@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { BackToTop } from "./components/BackToTop";
 import { Header } from "./components/Header";
 import { projects } from "./data/projects";
 import { CaseStudy } from "./pages/CaseStudy";
@@ -15,15 +13,12 @@ export const pages = projects.map((project) => ({
 
 export default function App({ path }: { path: string }) {
   const project = projects.find((p) => `projects/${p.id}/` === path);
-  // Marks the moment the page responds to clicks. The hero shows it.
-  useEffect(() => { performance.mark("page-ready"); }, []);
   return (
     <>
       <a href="#main" className="btn btn-solid fixed left-4 top-3 z-50 -translate-y-20 opacity-0 focus:translate-y-0 focus:opacity-100">Skip to content</a>
       <Header home={!project} />
-      <main id="main">{project ? <CaseStudy project={project} /> : <Home />}</main>
+      <main id="main" tabIndex={-1} className="outline-none">{project ? <CaseStudy project={project} /> : <Home />}</main>
       <Footer />
-      <BackToTop />
     </>
   );
 }

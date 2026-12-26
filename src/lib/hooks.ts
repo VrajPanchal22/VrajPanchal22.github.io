@@ -28,7 +28,7 @@ const subscribe = (notify: () => void) => {
 
 /** The inline script in index.html sets the first theme, before the page paints. */
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme ?? "dark", () => "dark");
+  const theme = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme ?? "light", () => "light");
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;

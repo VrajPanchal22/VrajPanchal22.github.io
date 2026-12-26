@@ -1,44 +1,35 @@
-import { Section } from "../components/Section";
-import github from "../data/github.json";
-import { site } from "../data/site";
-import { capabilities, tools, type Proof } from "../data/skills";
-import { openLab } from "../lab/view";
+import { skills, type Skill } from "../data/skills";
 
-function ProofLink({ proof }: { proof: Proof }) {
-  if (proof.lab) return <button type="button" className="link text-left !font-medium" onClick={() => openLab(proof.lab!)}>{proof.text}</button>;
-  return <a className="link !font-medium" href={proof.url ?? proof.page} {...(proof.url && { target: "_blank", rel: "noreferrer" })}>{proof.text}</a>;
-}
+const stack = skills.filter((s) => s.layer);
+const others = skills.filter((s) => !s.layer);
 
+/** The stack turned on its side: one column for each layer. Tests and AI belong to all of them. */
 export function Skills() {
   return (
-    <Section id="skills" title="Skills you can check" intro="Each one has something to try, code to read, and where I've done it at work." className="border-t border-line">
-      <div className="divide-y divide-line border-y border-line">
-        {capabilities.map((c) => (
-          <div key={c.title} className="rise grid gap-x-10 gap-y-5 py-8 lg:grid-cols-[19rem_1fr]">
-            <div><h3 className="text-2xl font-bold leading-tight tracking-tight">{c.title}</h3><p className="mt-2 leading-snug text-muted">{c.claim}</p></div>
-            <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-3">
-              <div><dt className="text-[0.95rem] text-muted">Try it</dt><dd className="mt-1 leading-snug">{c.here.map((p) => <ProofLink key={p.text} proof={p} />)}</dd></div>
-              <div><dt className="text-[0.95rem] text-muted">Read the code</dt><dd className="mt-1"><ul className="space-y-1.5 leading-snug">{c.code.map((p) => <li key={p.text}><ProofLink proof={p} /></li>)}</ul></dd></div>
-              <div><dt className="text-[0.95rem] text-muted">On the job</dt><dd className="mt-1 leading-snug">{c.work}</dd></div>
-            </dl>
+    <section id="skills" aria-labelledby="skills-title" className="py-16 md:py-24">
+      <h2 id="skills-title" className="display wrap"><span className="block max-w-[18ch]">What I use, and where you can check it.</span></h2>
+      <div className="mt-10 grid sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        {stack.map((s, i) => (
+          <div key={s.area} className={`layer-${s.layer} flex flex-col px-5 py-7 sm:px-8 lg:py-10 ${i === 0 ? "lg:pl-[max(var(--edge),calc((100vw-82rem)/2))]" : ""}`}>
+            <h3 className="text-lg">{s.area}</h3>
+            <ul className="heading mt-3 min-[22rem]:max-sm:columns-2 *:pb-1 lg:mt-5">{s.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="mt-5 lg:mt-auto lg:pt-10">{s.work}</p>
+            <Proof skill={s} className="mt-2 decoration-current" />
           </div>
         ))}
       </div>
-
-      <h3 className="mt-16 text-2xl font-bold tracking-tight">Every tool, and where I've used it</h3>
-      <table className="mt-5 w-full text-left max-md:block">
-        <thead className="text-[0.95rem] text-muted max-md:sr-only"><tr className="border-b border-line"><th scope="col" className="w-[19rem] pb-2 font-medium">Area</th><th scope="col" className="w-[26rem] pb-2 pr-8 font-medium">At work</th><th scope="col" className="pb-2 font-medium">In my own projects</th></tr></thead>
-        <tbody className="max-md:block">
-          {tools.map((t) => (
-            <tr key={t.area} className="border-b border-line align-top max-md:block max-md:py-3">
-              <th scope="row" className="font-bold max-md:block md:py-3">{t.area}</th>
-              <td className="max-md:block md:py-3 md:pr-8"><span className="text-muted md:hidden">At work: </span>{t.work.join(", ")}</td>
-              <td className="max-md:block md:py-3"><span className="text-muted md:hidden">My projects: </span>{t.projects.join(", ")}{t.listed && <span className="block text-muted">Also on my resume: {t.listed.join(", ")}</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-8 text-muted">My public code is mostly {github.languages.slice(0, 3).map((l) => l.name).join(", ").replace(/, ([^,]*)$/, " and $1")}. C#, Angular and Terraform are in private company code, so I can talk you through that work but not show it. <a className="link" href={`${site.github}?tab=repositories`} target="_blank" rel="noreferrer">See all {github.repoCount} public repositories</a></p>
-    </Section>
+      <div className="wrap mt-12 grid gap-x-20 gap-y-10 md:grid-cols-[1fr_1.35fr] lg:mt-16">
+        {others.map((s) => (
+          <div key={s.area} id={s.anchor}>
+            <h3 className="heading">{s.area}</h3>
+            <p className="mt-3">{s.work}</p>
+            <p className="mt-2 text-muted">{s.tools.join(", ")}</p>
+            <Proof skill={s} className="mt-2" />
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
+
+const Proof = ({ skill: { proof }, className }: { skill: Skill; className: string }) => <p><a className={`link inline-block ${className}`} href={proof.href} {...(proof.href.startsWith("http") && { target: "_blank", rel: "noreferrer" })}>{proof.text}</a></p>;

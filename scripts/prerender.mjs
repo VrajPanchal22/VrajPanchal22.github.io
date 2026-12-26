@@ -13,11 +13,14 @@ function swap(html, from, to) {
 }
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
-// Load the main font early, so the headline doesn't change shape after it appears.
-const font = readdirSync("dist/assets").find((file) => /^archivo-latin-wdth-normal.*\.woff2$/.test(file));
-if (!font) throw new Error("The Archivo font was not found in dist/assets");
+// Load both fonts early, so the first screen doesn't change shape after it appears.
+const fonts = [/^anybody-latin-wdth-normal.*\.woff2$/, /^literata-latin-wght-normal.*\.woff2$/].map((name) => {
+  const file = readdirSync("dist/assets").find((f) => name.test(f));
+  if (!file) throw new Error(`No font in dist/assets matches ${name}`);
+  return file;
+});
 const base = process.env.BASE_PATH ? `/${process.env.BASE_PATH.replace(/^\/|\/$/g, "")}/`.replace("//", "/") : "/";
-const shell = swap(template, "</head>", `<link rel="preload" href="${base}assets/${font}" as="font" type="font/woff2" crossorigin />\n  </head>`);
+const shell = swap(template, "</head>", `${fonts.map((font) => `<link rel="preload" href="${base}assets/${font}" as="font" type="font/woff2" crossorigin />\n  `).join("")}</head>`);
 
 writeFileSync("dist/index.html", swap(shell, "<!--app-->", render("")));
 
@@ -38,6 +41,4 @@ const urls = ["", ...pages.map((page) => page.path)].map((path) => `  <url><loc>
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 rmSync("dist-ssr", { recursive: true, force: true });
-// The bundler also copies PostgreSQL unpacked, 16 MB that the lab never asks for. It uses the packed files.
-for (const file of readdirSync("dist/assets")) if (/^(pglite|initdb)-.*\.(wasm|data)$/.test(file)) rmSync(`dist/assets/${file}`);
 console.log(`Prerendered ${pages.length + 1} pages for ${siteUrl}`);

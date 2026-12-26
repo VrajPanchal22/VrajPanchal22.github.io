@@ -2,31 +2,11 @@
 
 My portfolio website, live at https://vrajpanchal22.github.io. It is a static site made with React, TypeScript, Vite and Tailwind CSS.
 
-Its main part is the **Full-Stack Engineering Lab**: a small payments product with a real API, a real PostgreSQL database and a background worker, all running in the visitor's browser.
+The site is built around one idea: a feature needs four layers, **Screen**, **Service**, **Data** and **Cloud**. Each layer has one colour. The first screen shows them as a stack, and every piece of work after it shows which layers it touched.
 
-## How the lab works
+The home page has my experience, two projects, skills, education and contact details. Each project also has a case study page.
 
-```mermaid
-flowchart LR
-  subgraph page [The page]
-    form[React screens] --> client[API client]
-  end
-  subgraph thread [Worker thread]
-    api[Routes] --> rules[Business rules] --> db[(PostgreSQL)]
-    db -- NOTIFY --> worker[Background worker]
-    worker --> provider[Payment provider, simulated]
-    worker --> db
-  end
-  client -- messages --> api
-```
-
-- **Real:** the API code, the SQL, the transactions and constraints, the job queue, the retries and every time shown. PostgreSQL runs through [PGlite](https://pglite.dev), a build of it for the browser.
-- **Simulated:** the payment company, including its delay and its failures. The customers and payments are made up.
-- **Private:** nothing a visitor types leaves the page.
-
-The server code in `src/lab/server` doesn't know it runs in a browser. The tests start the same code in Node. To use a deployed API instead, replace the `transport` in `src/lab/browser/client.ts` with one that calls `fetch`.
-
-The lab loads after the page, and the 5.7 MB database only when a visitor reaches the lab. Phones and visitors with data saver on are asked first.
+`src/lab` is a small payments API with a PostgreSQL database, a background worker and tests. It is not part of the website. It stays here because it shows how I write server code, and its tests run before every release.
 
 ## Run it on your computer
 
@@ -42,7 +22,7 @@ Open the address shown in the terminal, usually http://localhost:5173.
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site and reloads it as you edit |
-| `npm test` | Tests the lab's API against PostgreSQL, and the AI fallback rules |
+| `npm test` | Tests the payments API in `src/lab` against PostgreSQL, and the AI fallback rules |
 | `npm run build` | Checks the types, builds the site and writes every page as plain HTML in `dist` |
 | `npm run preview` | Serves the finished build, to check it before publishing |
 | `npm run excerpts` | Copies the code excerpts again from my public repositories. Needs the GitHub CLI |
@@ -52,21 +32,19 @@ Open the address shown in the terminal, usually http://localhost:5173.
 
 | Folder | Contents |
 | --- | --- |
-| `src/lab/server` | The lab's API, rules, SQL, worker and tests |
-| `src/lab/browser` | The worker thread and the client that talks to it |
-| `src/lab/ui` | The lab's screens |
-| `src/lab/scenarios.ts` | The six failure scenarios |
-| `src/sections` and `src/pages` | The home page's sections, and the case study page |
 | `src/data` | The website's content |
+| `src/sections` | The sections of the home page |
+| `src/pages` | The home page and the case study page |
+| `src/components` | Parts that are used in more than one place |
+| `src/lab` | The payments API and its tests, not part of the website |
 
 | To change | Edit |
 | --- | --- |
-| Email, links, menu, jobs, education, strengths | `src/data/site.ts` |
+| Email, links, menu, experience, education | `src/data/site.ts` |
 | Projects and case studies | `src/data/projects.ts` |
 | Skills and their proof | `src/data/skills.ts` |
-| The Thrivos layers and changes | `src/components/WorkMap.tsx` |
-| The engineering notes under the lab | `src/sections/LabSection.tsx` |
-| Colours for both themes | The first lines of `src/index.css` |
+| The names and order of the four layers | `src/data/layers.ts` |
+| Colours for the layers and both themes, type sizes | `src/index.css` |
 | Page title and link preview text | `index.html` |
 | Link preview image | `public/og.png`, 1200 by 630 pixels |
 | Project screenshots | `public/projects`, saved at 1280 by 800 and 720 by 450 |

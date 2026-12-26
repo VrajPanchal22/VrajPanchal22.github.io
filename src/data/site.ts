@@ -1,76 +1,101 @@
+import type { LayerId } from "./layers";
+
 export const site = {
   name: "Vraj Panchal",
   role: "Full Stack Engineer",
   location: "Vadodara, India",
-  /** Add an address here to show the email button in the contact section and footer. */
   email: "vraj.panchal6271@gmail.com",
   github: "https://github.com/VrajPanchal22",
   linkedin: "https://www.linkedin.com/in/vrajpanchal22/",
   resume: "Vraj-Panchal-Resume.pdf",
 };
 
+/** Home page sections in the menu. */
 export const nav = [
-  { id: "lab", label: "Lab" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
-/** The Thrivos map and results are in src/components/WorkMap.tsx. */
-export const jobs = [
+/** The first screen: what I use in each layer. */
+export const stack: Record<LayerId, string> = {
+  screen: "Customer pages in React and Next.js, internal tools in Angular.",
+  service: "NestJS and .NET services with REST APIs and validation.",
+  data: "Tables, migrations and stored procedures in PostgreSQL and SQL Server.",
+  cloud: "AWS for payment integrations, email handling and logs.",
+};
+
+/** Kept general on purpose: no company details. */
+export const thrivos = {
+  title: "Full Stack Engineer",
+  company: "Thrivos",
+  dates: "May 2023 to present",
+  place: "Vadodara",
+  summary: "I build fintech products across the whole system.",
+};
+
+interface Change { id: string; title: string; touched: LayerId[]; before?: string; did: string; changed: string; tools: string }
+
+/** Work with a clear result, the most important first. The first one gets the most space. */
+export const changes: Change[] = [
   {
-    title: "Full Stack Engineer",
-    company: "Thrivos",
-    dates: "May 2023 to present",
-    place: "Vadodara",
-    summary: "I build fintech products across the whole system: the screens, the services behind them, the data and the cloud they run on.",
-    points: [],
+    id: "real-time",
+    title: "Work starts when data changes, not on a schedule",
+    touched: ["service", "data"],
+    before: "A scheduled sync. Work piled up into backlogs and waited for the next run.",
+    did: "I replaced it with a .NET and PostgreSQL worker. The database signals the worker when data changes, and it handles the work in batches as it arrives.",
+    changed: "The backlogs are cleared and the wait between runs is gone. The worker also guards against handling anything twice.",
+    tools: ".NET and PostgreSQL",
   },
   {
-    title: "Software Developer Intern",
-    company: "Cloudmate Technologies",
-    dates: "Dec 2022 to Apr 2023",
-    place: "Vadodara",
-    summary: "",
-    points: [
-      "Built REST APIs with Node.js, Express and MongoDB, and made database access more efficient.",
-      "Built fast, accessible interfaces and reusable components with React and Redux.",
-      "Worked with senior developers in an Agile team on features, fixes and code in Git.",
-    ],
+    id: "payments",
+    title: "Payment integrations, now in one service",
+    touched: ["service", "cloud"],
+    did: "I moved payment integrations into one AWS service with retries, central error handling, secure configuration and logs in S3.",
+    changed: "Failures are now handled the same way every time.",
+    tools: "AWS and S3",
+  },
+  {
+    id: "email",
+    title: "Bounced emails, handled automatically",
+    touched: ["cloud"],
+    did: "I automated the handling of bounced emails.",
+    changed: "It cut manual work.",
+    tools: "AWS SES, SNS and Lambda",
   },
 ];
+
+/** Work that never really ends, sorted by layer. */
+export const upkeep: { layer: LayerId; items: { title: string; text: string; tools?: string }[] }[] = [
+  { layer: "screen", items: [{ title: "Customer pages and internal tools", text: "I build customer pages and internal tools, using reusable parts.", tools: "React, Next.js and Angular" }] },
+  {
+    layer: "service",
+    items: [
+      { title: "Services and APIs", text: "I build and maintain microservices with REST APIs, validation and business rules that can be changed in configuration.", tools: "NestJS and .NET" },
+      { title: "Outside services", text: "I connect products to bank account linking, text messages and identity checks." },
+    ],
+  },
+  { layer: "data", items: [{ title: "Databases", text: "I design tables, migrations and stored procedures.", tools: "PostgreSQL and SQL Server" }] },
+  { layer: "cloud", items: [{ title: "Live systems", text: "I trace production problems, and I write technical designs for planning and maintenance.", tools: "CloudWatch" }] },
+];
+
+export const internship = {
+  title: "Software Developer Intern",
+  company: "Cloudmate Technologies",
+  dates: "December 2022 to April 2023",
+  place: "Vadodara",
+  touched: ["screen", "service", "data"] as LayerId[],
+  work: [
+    { title: "APIs", text: "Built REST APIs with Node.js, Express and MongoDB, including business logic and more efficient database access." },
+    { title: "Screens", text: "Built responsive, accessible screens and reusable components with React and Redux." },
+    { title: "Team", text: "Worked with senior developers in an Agile team on features, fixes and Git." },
+  ],
+};
 
 export const education = {
   title: "B.Tech in Computer Science and Engineering",
   school: "Parul Institute of Engineering and Technology",
-  dates: "Aug 2019 to Mar 2023",
+  dates: "August 2019 to March 2023",
   detail: "CGPA 8.04 out of 10",
 };
-
-export const strengths = [
-  {
-    title: "I stay with a feature after it ships",
-    proof: "At Thrivos I build services, keep them running, and trace problems in production when they appear.",
-  },
-  {
-    title: "I look for the cause before I change the code",
-    proof: "I follow a problem through the screen, the service and the data, then fix it where it starts.",
-  },
-  {
-    title: "I move to whichever layer needs work",
-    proof: "I've shipped code in TypeScript, C#, Python and SQL, from React and Angular screens to .NET services and AWS.",
-  },
-  {
-    title: "I write things down",
-    proof: "I document technical designs, so the next person can plan and maintain the work without guessing.",
-  },
-];
-
-export const aiStages = [
-  { stage: "Plan", ai: "Exploring options and getting through unfamiliar documentation", me: "Requirements, design and trade-offs" },
-  { stage: "Build", ai: "Repetitive code, refactoring and first drafts", me: "The logic, and every line I choose to keep" },
-  { stage: "Debug", ai: "Narrowing down likely causes", me: "Confirming the real cause and the right fix" },
-  { stage: "Release", ai: "Drafting tests and documentation", me: "Review, testing, security and performance" },
-];

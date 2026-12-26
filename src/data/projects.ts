@@ -1,5 +1,6 @@
 import excerpts from "./excerpts.json";
 import type { Language } from "../lib/highlight";
+import type { LayerId } from "./layers";
 
 export type ExcerptId = keyof typeof excerpts;
 export const excerpt = (id: ExcerptId) => excerpts[id] as { path: string; language: Language; line: number; code: string; url: string };
@@ -9,6 +10,9 @@ export interface Stage {
   id: string;
   name: string;
   tool: string;
+  layer: LayerId;
+  /** One line for the home page. */
+  short: string;
   what: string;
   ifItFails: string;
   code?: ExcerptId;
@@ -22,13 +26,15 @@ export interface Project {
   contribution: string;
   /** The path through the system, in order. */
   stages: Stage[];
+  /** The tools in each layer, for the home page. */
+  tools: Partial<Record<LayerId, string>>;
+  /** The first one is also on the home page. */
   decisions: { title: string; text: string; instead: string }[];
   challenges: { title: string; text: string; code?: ExcerptId }[];
   failures: [problem: string, response: string][];
   data: { table: string; holds: string; rule: string }[];
   limits: string[];
   stack: [area: string, tools: string][];
-  tech: string[];
   repo: string;
   /** Add a URL when a project has a working public demo. */
   demo?: string;
@@ -53,13 +59,14 @@ export const projects: Project[] = [
     ],
     contribution: "I designed and built the full product: the dashboard, the API, the database, the background worker and the AI service.",
     stages: [
-      { id: "webhook", name: "Webhook", tool: "NestJS", what: "GitHub calls the API when a pull request opens or changes. The API recalculates GitHub's signature over the raw bytes of the request and compares the two in constant time.", ifItFails: "Unsigned or changed requests get a 403 before their contents are read. If no secret is configured, the API refuses everything instead of accepting everything.", code: "signature" },
-      { id: "save", name: "Save", tool: "PostgreSQL", what: "The repository and pull request are created or updated, and the pull request is marked as waiting for review.", ifItFails: "A unique constraint on repository and pull request number stops the same pull request from being saved twice.", code: "entity" },
-      { id: "queue", name: "Queue", tool: "Redis, BullMQ", what: "A job is added, and GitHub gets its answer right away. The job's id is built from the repository, the pull request and the commit, so one commit is queued once.", ifItFails: "Three attempts, with a longer wait after each. Failed jobs are kept for a week so they can be looked into.", code: "enqueue" },
-      { id: "worker", name: "Worker", tool: "NestJS", what: "Up to five reviews run side by side. The worker signs in as the GitHub App, collects the changed files and sends them to the AI service.", ifItFails: "Errors that could go away are retried. If GitHub rejects the request itself with a 4xx, trying again can't help, so the job stops there.", code: "unrecoverable" },
-      { id: "ai", name: "AI service", tool: "FastAPI", what: "Each file goes through two passes, one for code quality and one for tests. Replies become structured findings, and repeats are removed.", ifItFails: "The gateway tries again, then another model, then another provider. A provider that keeps failing is paused for a minute.", code: "circuit" },
-      { id: "post", name: "Review", tool: "GitHub API", what: "The findings are posted as one review with line comments, then saved so the dashboard can show them.", ifItFails: "The failure and its reason are saved with the review, so it shows up in the dashboard instead of disappearing." },
+      { id: "webhook", name: "Webhook", tool: "NestJS", layer: "service", short: "GitHub calls the API when a pull request opens or changes. The API checks GitHub's signature first.", what: "GitHub calls the API when a pull request opens or changes. The API recalculates GitHub's signature over the raw bytes of the request and compares the two in constant time.", ifItFails: "Unsigned or changed requests get a 403 before their contents are read. If no secret is configured, the API refuses everything instead of accepting everything.", code: "signature" },
+      { id: "save", name: "Save", tool: "PostgreSQL", layer: "data", short: "The repository and pull request are saved, and marked as waiting for review.", what: "The repository and pull request are created or updated, and the pull request is marked as waiting for review.", ifItFails: "A unique constraint on repository and pull request number stops the same pull request from being saved twice.", code: "entity" },
+      { id: "queue", name: "Queue", tool: "Redis, BullMQ", layer: "data", short: "A job is added, and GitHub gets its answer right away.", what: "A job is added, and GitHub gets its answer right away. The job's id is built from the repository, the pull request and the commit, so one commit is queued once.", ifItFails: "Three attempts, with a longer wait after each. Failed jobs are kept for a week so they can be looked into.", code: "enqueue" },
+      { id: "worker", name: "Worker", tool: "NestJS", layer: "service", short: "It collects the changed files and sends them to the AI service.", what: "Up to five reviews run side by side. The worker signs in as the GitHub App, collects the changed files and sends them to the AI service.", ifItFails: "Errors that could go away are retried. If GitHub rejects the request itself with a 4xx, trying again can't help, so the job stops there.", code: "unrecoverable" },
+      { id: "ai", name: "AI service", tool: "FastAPI", layer: "service", short: "One pass checks code quality, one checks tests. If a provider keeps failing, another takes over.", what: "Each file goes through two passes, one for code quality and one for tests. Replies become structured findings, and repeats are removed.", ifItFails: "The gateway tries again, then another model, then another provider. A provider that keeps failing is paused for a minute.", code: "circuit" },
+      { id: "post", name: "Review", tool: "GitHub API", layer: "service", short: "The findings are posted on the changed lines, and saved for the dashboard.", what: "The findings are posted as one review with line comments, then saved so the dashboard can show them.", ifItFails: "The failure and its reason are saved with the review, so it shows up in the dashboard instead of disappearing." },
     ],
+    tools: { screen: "Next.js, TypeScript, Tailwind CSS", service: "NestJS, BullMQ, Python, FastAPI, Docker", data: "PostgreSQL, Redis, TypeORM" },
     decisions: [
       { title: "Answer first, review later", text: "The webhook only checks, saves and queues. The slow work runs in a worker, so a slow model can't make GitHub's request time out.", instead: "Doing the review inside the webhook request" },
       { title: "The AI part is its own service", text: "Python is well served by AI libraries, and the rest of the product is TypeScript. A shared JSON schema describes what passes between them, and each side can be released on its own.", instead: "Calling the models from NestJS" },
@@ -88,12 +95,11 @@ export const projects: Project[] = [
       { table: "review_issues", holds: "One finding: file, line, severity and suggestion", rule: "Belongs to a review" },
     ],
     limits: [
-      "If Redis is down when GitHub calls, the review is logged but not queued until the next push. The jobs table in the lab on this site shows how I would close that gap.",
+      "If Redis is down when GitHub calls, the review is logged but not queued until the next push. A jobs table in PostgreSQL would close that gap.",
       "If every AI provider fails, the review is posted without findings. It should be retried instead.",
       "Each file is reviewed on its own, so a problem that spans several files can be missed.",
     ],
     stack: [["Dashboard", "Next.js, TypeScript, Tailwind CSS"], ["API and worker", "NestJS, BullMQ, TypeORM"], ["AI service", "Python, FastAPI, Gemini, OpenRouter, Groq"], ["Data", "PostgreSQL, Redis"], ["Running it", "Docker, Docker Compose"]],
-    tech: ["Next.js", "NestJS", "TypeScript", "Python", "FastAPI", "PostgreSQL", "Redis", "BullMQ", "Docker"],
     repo: "https://github.com/VrajPanchal22/ai-code-review-assistant",
     shots: [
       { file: "review-detail", alt: "Review page with a summary and suggestions grouped by file", caption: "One review: a summary, then suggestions by file. Shown with sample data." },
@@ -115,16 +121,17 @@ export const projects: Project[] = [
     ],
     contribution: "I built the whole app: the chat screen, the API, the accounts and the database.",
     stages: [
-      { id: "screen", name: "Chat screen", tool: "Next.js, React", what: "Your message appears at once, before the server has answered. React Query loads the history and runs the two requests behind each message.", ifItFails: "Your message stays on screen. A failed reply doesn't yet show an error, which is listed under known limits.", code: "optimistic" },
-      { id: "routes", name: "Next.js routes", tool: "Route handlers", what: "The browser only talks to the site it came from. These routes pass requests on to the API, whose address the browser never sees.", ifItFails: "The chat page sends visitors without a sign-in cookie to the login page." },
-      { id: "api", name: "API", tool: "Express, TypeORM", what: "Routes, controllers and services are kept apart. The API saves your message, asks Gemini for a reply and saves that too.", ifItFails: "Each controller catches errors and answers with a 500 instead of crashing the server.", code: "reply" },
-      { id: "accounts", name: "Accounts", tool: "bcrypt, JWT", what: "Passwords are hashed with bcrypt before they are saved. Signing in returns a token that lasts one day.", ifItFails: "Emails are compared without regard to capitals, so the same person can't sign up twice by accident.", code: "password" },
-      { id: "store", name: "Database", tool: "PostgreSQL", what: "Every message has its user, its conversation and who wrote it. Questions and replies share an id.", ifItFails: "Each message must belong to a user, and each email can be used once." },
+      { id: "screen", name: "Chat screen", tool: "Next.js, React", layer: "screen", short: "Your message appears at once, before the server has answered.", what: "Your message appears at once, before the server has answered. React Query loads the history and runs the two requests behind each message.", ifItFails: "Your message stays on screen. A failed reply doesn't yet show an error, which is listed under known limits.", code: "optimistic" },
+      { id: "routes", name: "Next.js routes", tool: "Route handlers", layer: "service", short: "The browser only talks to the site it came from. These routes pass requests on to the API.", what: "The browser only talks to the site it came from. These routes pass requests on to the API, whose address the browser never sees.", ifItFails: "The chat page sends visitors without a sign-in cookie to the login page." },
+      { id: "api", name: "API", tool: "Express, TypeORM", layer: "service", short: "It saves your message, asks Gemini for a reply and saves that too.", what: "Routes, controllers and services are kept apart. The API saves your message, asks Gemini for a reply and saves that too.", ifItFails: "Each controller catches errors and answers with a 500 instead of crashing the server.", code: "reply" },
+      { id: "accounts", name: "Accounts", tool: "bcrypt, JWT", layer: "service", short: "Passwords are hashed before they are saved. Signing in returns a token that lasts one day.", what: "Passwords are hashed with bcrypt before they are saved. Signing in returns a token that lasts one day.", ifItFails: "Emails are compared without regard to capitals, so the same person can't sign up twice by accident.", code: "password" },
+      { id: "store", name: "Database", tool: "PostgreSQL", layer: "data", short: "Every message has its user, its conversation and who wrote it.", what: "Every message has its user, its conversation and who wrote it. Questions and replies share an id.", ifItFails: "Each message must belong to a user, and each email can be used once." },
     ],
+    tools: { screen: "Next.js, React, TypeScript, Tailwind CSS, React Query", service: "Node.js, Express, Gemini API", data: "PostgreSQL, TypeORM" },
     decisions: [
+      { title: "Save the question before asking the model", text: "Saving and replying are two requests. If the model fails, the question is already stored.", instead: "One request that saves both at the end" },
       { title: "The model key stays on the server", text: "Only the Express API calls Gemini. Nothing in the browser can read the key.", instead: "Calling Gemini straight from the page" },
       { title: "Show the message first, confirm later", text: "The screen adds your message right away, so the chat feels quick even when the model is slow.", instead: "Waiting for the server before showing anything" },
-      { title: "Save the question before asking the model", text: "Saving and replying are two requests. If the model fails, the question is already stored.", instead: "One request that saves both at the end" },
     ],
     challenges: [
       { title: "Replies mix text and code", text: "Gemini answers in Markdown. The screen splits each reply at its code fences, reads the language from the first line and highlights only the code.", code: "codeblocks" },
@@ -145,7 +152,6 @@ export const projects: Project[] = [
       "Replies arrive in one piece instead of word by word, and a failed reply shows no error yet.",
     ],
     stack: [["Screens", "Next.js, React, TypeScript, Tailwind CSS, React Query"], ["API", "Node.js, Express, TypeORM"], ["AI", "Gemini API"], ["Data", "PostgreSQL"]],
-    tech: ["Next.js", "TypeScript", "Express", "PostgreSQL", "TypeORM", "React Query", "Gemini API"],
     repo: "https://github.com/VrajPanchal22/gemini-chatbot",
     shots: [{ file: "chatbot", alt: "Chat screen with a question about React and a reply that includes highlighted code", caption: "The chat screen. Shown with sample messages." }],
   },
