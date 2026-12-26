@@ -1,4 +1,5 @@
 import { ProjectImage } from "../components/ProjectImage";
+import { Steps } from "../components/Steps";
 import { layers } from "../data/layers";
 import { projects, type Project } from "../data/projects";
 import { repoCount } from "../data/github.json";
@@ -40,14 +41,7 @@ function Review() {
         </div>
 
         <h4 className="heading mt-14 lg:mt-20">How one review moves through the layers</h4>
-        <ol className="mt-6 grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
-          {review.stages.map((s, i) => (
-            <li key={s.id}>
-              <p className={`label layer-${s.layer} flex items-baseline justify-between gap-3 px-4 py-3`}><span>{i + 1}. {s.name}</span><span className="font-normal">{s.tool}</span></p>
-              <p className="mt-3 pr-4">{s.short}</p>
-            </li>
-          ))}
-        </ol>
+        <Steps className="sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10" steps={review.stages.map((s) => ({ ...s, text: s.short }))} />
 
         <div className="mt-14 grid gap-x-20 gap-y-10 lg:mt-20 lg:grid-cols-[1.35fr_1fr]">
           <Decision decision={decision} />

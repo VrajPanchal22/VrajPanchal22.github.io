@@ -146,6 +146,9 @@
     .layer-word { font-size: 15.5vw; transform: none; }
     .layers p { width: auto; font-size: 1rem; }
   }
+  .mini-flat { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 0.9375rem; font-stretch: 85%; }
+  .mini-flat li { height: 2.75rem; padding-inline: 0.25rem; justify-content: center; }
+  .mini-stack.mini-flat .layer-off + .layer-off { margin-top: 0; margin-left: -1px; }
   @media (width < 64rem) {
     .mini-stack { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 0.9375rem; font-stretch: 85%; }
     .mini-stack li { height: 2.75rem; padding-inline: 0.25rem; justify-content: center; }

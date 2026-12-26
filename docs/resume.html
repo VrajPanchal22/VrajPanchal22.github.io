@@ -6,16 +6,16 @@
 <style>
 @page { size: A4; margin: 10mm 14mm; }
 * { box-sizing: border-box; margin: 0; }
-body { font: 9.3pt/1.36 "Segoe UI", Arial, sans-serif; color: #12181a; }
+body { font: 9.2pt/1.32 "Segoe UI", Arial, sans-serif; color: #12181a; }
 h1 { font-size: 21pt; line-height: 1.1; letter-spacing: -0.02em; }
 .role { font-size: 12.5pt; font-weight: 600; color: #0b6e5f; margin-top: 1mm; }
 .links { margin-top: 1.5mm; }
 a { color: inherit; text-decoration: none; }
-h2 { font-size: 11.5pt; color: #0b6e5f; border-bottom: 0.3mm solid #cfd8d4; padding-bottom: 0.8mm; margin: 3.6mm 0 1.6mm; }
+h2 { font-size: 11.5pt; color: #0b6e5f; border-bottom: 0.3mm solid #cfd8d4; padding-bottom: 0.8mm; margin: 3.1mm 0 1.4mm; }
 h3 { font-size: 10.3pt; }
 .row { display: flex; justify-content: space-between; gap: 6mm; }
 .row span { color: #55605e; white-space: nowrap; }
-ul { padding-left: 4.5mm; margin: 0.8mm 0 2.6mm; }
+ul { padding-left: 4.5mm; margin: 0.7mm 0 2.2mm; }
 li { margin-bottom: 0.4mm; }
 dl { display: grid; grid-template-columns: 33mm 1fr; row-gap: 0.7mm; }
 dt { font-weight: 600; } dd { margin: 0; }
@@ -33,14 +33,15 @@ dt { font-weight: 600; } dd { margin: 0; }
 <h2>Experience</h2>
 <div class="row"><h3>Full Stack Engineer, Thrivos</h3><span>May 2023 to present, Vadodara</span></div>
 <ul>
-<li>Build and maintain NestJS and .NET microservices, with REST APIs, validation and configurable business rules.</li>
-<li>Build customer-facing screens with React and Next.js, and internal tools with Angular.</li>
-<li>Design tables, migrations and stored procedures in PostgreSQL and SQL Server.</li>
-<li>Replaced scheduled syncing with event-driven processing in .NET and PostgreSQL, which cleared backlogs and guards against duplicates.</li>
-<li>Moved payment integrations into one AWS service with retries, central error handling and secure configuration.</li>
-<li>Connect products to bank account linking, text message and identity check services.</li>
-<li>Automated email handling with AWS SES, SNS and Lambda to cut manual work.</li>
-<li>Investigate production issues with CloudWatch and document technical designs for planning and maintenance.</li>
+<li>Designed and built a .NET worker with a PostgreSQL queue to replace a slow scheduled job. It cleared the backlog, with safe retries and no lost or duplicate records.</li>
+<li>Moved key mobile app endpoints from an older system to a new .NET service, then built scheduled payments and card and bank checks.</li>
+<li>Took over the service that checks every new application, then designed and built its new flow with configurable business settings.</li>
+<li>Built the backend for customers to manage their income details, and fixed the causes of differences between two systems.</li>
+<li>Built one central place for credit limit changes, with a saved reason for every change.</li>
+<li>Helped move payment integrations into one NestJS service on AWS, with request checks, secure settings and Jest tests.</li>
+<li>Built AWS Lambda functions for bounced emails and for identity, bank and risk checks.</li>
+<li>Build customer pages in React and Next.js, staff screens in Angular, and stored procedures in SQL Server.</li>
+<li>Write technical designs, review teammates' code, and trace production problems across several systems to their cause.</li>
 </ul>
 <div class="row"><h3>Software Developer Intern, Cloudmate Technologies</h3><span>Dec 2022 to Apr 2023, Vadodara</span></div>
 <ul>
