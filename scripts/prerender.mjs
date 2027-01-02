@@ -3,7 +3,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { pages, render } from "../dist-ssr/entry-server.js";
 
-const siteUrl = (process.env.SITE_URL || "https://vrajpanchal22.github.io").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL || "https://vraj-portfolio.amplify.app").replace(/\/$/, "");
 const template = readFileSync("dist/index.html", "utf8");
 
 /** Replaces text that has to be there, so a changed template fails the build instead of the page. */

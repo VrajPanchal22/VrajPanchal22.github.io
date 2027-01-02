@@ -1,0 +1,14 @@
+{
+  "name": "vraj-portfolio",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  // A wrong address shows our own "This page doesn't exist" page.
+  "spa_fallback": "/404.html",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  }
+}

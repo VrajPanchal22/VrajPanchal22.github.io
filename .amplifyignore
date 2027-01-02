@@ -1,0 +1,10 @@
+# Local tool folders and private files that must never be uploaded to Amplify
+.git
+.claude
+.impeccable
+.taste-skill
+.21st
+.mcp.json
+.env
+.env.*
+dist-ssr

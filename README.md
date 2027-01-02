@@ -1,6 +1,6 @@
 # Vraj Panchal's portfolio
 
-My portfolio website, live at https://vrajpanchal22.github.io. It is a static site made with React, TypeScript, Vite and Tailwind CSS.
+My portfolio website, live at https://vraj-portfolio.amplify.app. A backup copy runs at https://vrajpanchal22.github.io. It is a static site made with React, TypeScript, Vite and Tailwind CSS.
 
 The site is built around one idea: a feature needs four layers, **Screen**, **Service**, **Data** and **Cloud**. Each layer has one colour. The first screen shows them as a stack, and every piece of work after it shows which layers it touched.
 
@@ -53,17 +53,30 @@ A new project in `src/data/projects.ts` gets its own page and sitemap entry on t
 
 To update the resume, replace `public/Vraj-Panchal-Resume.pdf` and keep the file name. Or edit `docs/resume.html`, open it in Chrome and print it to PDF.
 
-## Publish on GitHub Pages
+## Publish on AWS Amplify, the main site
+
+The build settings are in `amplify.jsonc`, and `.amplifyignore` keeps local tool folders out of the upload. With the AWS CLI installed and signed in (`aws login`):
+
+```sh
+aws amplifygen3 deploy --env preview      # a test copy with its own address
+aws amplifygen3 deploy --env production   # the main site
+```
+
+A push to `main` does not update Amplify, so run the production command after each change.
+
+The main address is the default `siteUrl` in `vite.config.ts` and `scripts/prerender.mjs`. Change it in both files if the main site moves. Link previews, the sitemap and the address given to search engines all use it, on the backup copy too.
+
+## Publish the backup on GitHub Pages
 
 1. Create a public repository called `VrajPanchal22.github.io` and push this folder to its `main` branch.
 2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 3. Open the **Actions** tab and run **Deploy to GitHub Pages**, or push another commit.
 
-The site then opens at https://vrajpanchal22.github.io. Every push to `main` publishes again, and a weekly run refreshes the GitHub numbers. GitHub pauses scheduled runs after 60 days without activity in the repository. To start them again, open the **Actions** tab and enable the workflow.
+The backup then opens at https://vrajpanchal22.github.io. Every push to `main` publishes again, and a weekly run refreshes the GitHub numbers. GitHub pauses scheduled runs after 60 days without activity in the repository. To start them again, open the **Actions** tab and enable the workflow.
 
-A repository with any other name also works. The workflow reads the address from GitHub Pages, so no paths need changing.
+A repository with any other name also works. The workflow reads the path from GitHub Pages, so no paths need changing.
 
-## Use a custom domain
+## Use a custom domain on GitHub Pages
 
 Hosting on GitHub Pages is free. A domain such as `yourname.dev` is not: you buy it from a domain registrar and renew it every year.
 
@@ -81,6 +94,6 @@ Hosting on GitHub Pages is free. A domain such as `yourname.dev` is not: you buy
    | CNAME | `www` | `vrajpanchal22.github.io` |
 
 5. Wait for the DNS check to pass, which can take up to a day, then turn on **Enforce HTTPS**. Browsers only open `.dev` sites over HTTPS, so the site won't load until the certificate is ready.
-6. Run the **Deploy to GitHub Pages** workflow again. It picks up the new address for the sitemap and link previews.
+6. Change the default `siteUrl` to the new address, as described above, and push. The sitemap and link previews then use it.
 
 This site is published by a workflow, so it needs no `CNAME` file. The domain is stored in the repository settings.
