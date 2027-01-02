@@ -55,14 +55,14 @@ To update the resume, replace `public/Vraj-Panchal-Resume.pdf` and keep the file
 
 ## Publish on AWS Amplify, the main site
 
-The build settings are in `amplify.jsonc`, and `.amplifyignore` keeps local tool folders out of the upload. With the AWS CLI installed and signed in (`aws login`):
+The build settings are in `amplify.jsonc`, and `.amplifyignore` keeps local tool folders out of the upload. Every push to `main` builds and publishes the site, because Amplify is connected to this repository.
+
+To publish by hand, or to try a change first, use the AWS CLI, signed in with `aws login`:
 
 ```sh
 aws amplifygen3 deploy --env preview      # a test copy with its own address
 aws amplifygen3 deploy --env production   # the main site
 ```
-
-A push to `main` does not update Amplify, so run the production command after each change.
 
 The main address is the default `siteUrl` in `vite.config.ts` and `scripts/prerender.mjs`. Change it in both files if the main site moves. Link previews, the sitemap and the address given to search engines all use it, on the backup copy too.
 
